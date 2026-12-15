@@ -125,7 +125,7 @@ try{
  });
  await check('Reference upload persists and is discoverable',async()=>{
   await show(page,'library');await page.locator('[data-upload]').click();
-  await page.locator('#file-input').setInputFiles({name:'CEO-audit-synthetic-reference.txt',mimeType:'text/plain',buffer:Buffer.from('Fictional audit reference. The copperplatypus identifier proves this uploaded source is indexed.\nThis is test data, not a commercial document.')});
+  await page.locator('#file-input').setInputFiles({name:'CEO-audit-synthetic-reference.md',mimeType:'text/markdown',buffer:Buffer.from('Fictional audit reference. The copperplatypus identifier proves this uploaded source is indexed.\nThis is test data, not a commercial document.')});
   await page.locator('#upload-role').selectOption('reference');await page.locator('#upload-project').selectOption('alder');
   await page.locator('#start-upload').click();await page.locator('#upload-complete').waitFor({timeout:30000});
   await page.locator('#upload-complete').click();await page.locator('#document-search').fill('CEO-audit-synthetic');

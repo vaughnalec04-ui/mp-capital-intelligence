@@ -16,9 +16,25 @@ cd mp-capital-intelligence
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The launcher creates a Python environment, installs requirements on first launch or when they change, and starts the server. Keep that terminal open; use **Ctrl+C** to stop.
 
-The browser receives HTML, CSS and native JavaScript modules from the Python server. This is **not a standalone HTML file**: uploads, searches, investigations and audit records need the running backend. There is no frontend build step, Node runtime requirement, paid hosting requirement or API key required for the local demonstration. After dependencies and the evidence pack are installed, the core demonstration can run without internet access.
+The full application uses HTML, CSS and native JavaScript modules served by Python. Uploads, model calls and persistent review decisions need the running backend. There is no frontend build step, Node runtime requirement, paid hosting requirement or API key required for the local demonstration. After dependencies and the evidence pack are installed, the core demonstration can run without internet access.
 
 The V0 is a single-user local application. It binds to loopback and has no enterprise login. Reviewer names are descriptive labels, not authenticated identities. Use the local launch for the executive demonstration; a shared deployment requires authentication and authorization.
+
+### Open a single-file HTML presentation
+
+For a presentation without a running server, export the same interface and its captured evidence into a self-contained HTML file:
+
+```bash
+# Fictional public example, regardless of any private runtime configuration:
+.venv/bin/python scripts/export_presentation.py
+
+# Explicitly export an installed private reviewed dataset:
+.venv/bin/python scripts/export_presentation.py --data-dir data
+```
+
+Open `local-artifacts/MP_Capital_Intelligence.html` in Chrome or Safari. It includes the dashboard, invoice investigations, stored exceptions, all indexed source text and offline search. Styles, scripts and assets are embedded. No server or network is required to view it.
+
+The file is labelled **read-only presentation copy**. Uploads, new controls/model answers and saved actions are disabled. Original PDFs are available in the full application; the presentation preserves extracted evidence and locators. A private export contains company evidence and stays outside the public repository. Regenerate it when reviewed data or operational state changes. The exporter reads a backup of the runtime and does not change it.
 
 ## Implemented workflows
 

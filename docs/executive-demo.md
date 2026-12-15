@@ -1,8 +1,20 @@
 # Executive demonstration guide
 
-## Presentation format
+## Choose the presentation format
 
-Present the application in Chrome, Safari or another modern browser at `http://127.0.0.1:8000`. Python serves both the interface and API; keep its terminal running. No cloud infrastructure or frontend build is required. This is not a standalone HTML file.
+**For immediate viewing:** open the supplied `MP_Capital_Intelligence.html` file in Chrome or Safari. It is a self-contained, read-only presentation copy with the same interface, captured analytics, invoice investigations, stored findings, indexed source text and offline search. It does not require Python or a server. A clearly visible banner identifies this mode; uploads, new control runs, assistant/model requests and saved actions are disabled. Original PDFs remain available in the full application.
+
+To regenerate a copy after installing the full application:
+
+```bash
+.venv/bin/python scripts/export_presentation.py --data-dir data
+```
+
+The output is `local-artifacts/MP_Capital_Intelligence.html`. Omit `--data-dir` to produce a purely synthetic presentation instead. Exporting an actual runtime reads a temporary database backup and retains all indexed source sections without changing the running dataset. The generated file contains private evidence when a private runtime is selected; it is excluded from Git.
+
+**For the complete operational demonstration:** use the running application below. This is the format that supports uploading a document, producing new findings and saving review actions.
+
+Present the full application in Chrome, Safari or another modern browser at `http://127.0.0.1:8000`. Python serves both the interface and API; keep its terminal running. No cloud infrastructure or frontend build is required. The address works on the same computer as the server; a separate ChatGPT/cloud browser cannot be assumed to share that localhost.
 
 Use the separately reviewed private pack for the MP discussion. A fresh public checkout displays conspicuously labelled synthetic data. Do not describe the fictional dataset as MP results. The public and reviewed datasets keep separate operational histories.
 

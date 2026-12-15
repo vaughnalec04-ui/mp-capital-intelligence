@@ -40,6 +40,7 @@ The reviewed snapshot supplies established analytical views and existing reviewe
 | `app/static/insights.js` / `investigations.js` | Executive assessment, cent-based period comparison and invoice-family investigation. |
 | `app/static/ui.js` / `charts.js` | Escaping, formats, overlays, exports, SVG/CSS charts and calendar-aware display. |
 | `scripts/import_corpus.py` | Private source-bundle validation/import and deliberate snapshot installation. |
+| `scripts/export_presentation.py` / `app/static/presentation.js` | Self-contained read-only HTML export using the same interface, embedded read-API responses and source text. Mutations and network access are disabled. |
 
 ## Financial truth and deterministic controls
 

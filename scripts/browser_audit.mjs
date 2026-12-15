@@ -81,6 +81,7 @@ try{
  browser=await chromium.launch({headless:true,...(process.env.MP_BROWSER_EXECUTABLE?{executablePath:process.env.MP_BROWSER_EXECUTABLE,args:['--no-sandbox']}: {})});
  const context=await browser.newContext({viewport:{width:1512,height:982},deviceScaleFactor:1});
  const page=await context.newPage();
+ page.setDefaultTimeout(10000);
  page.on('pageerror',e=>consoleErrors.push(String(e)));
  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)networkErrors.push({url:r.url(),status:r.status()})});
  const views=['overview','exceptions','assistant','ingest','activity','connections','findings','costs','workforce','sites','library','search'];
@@ -155,7 +156,7 @@ try{
   await show(page,'costs');await page.locator('#invoice-table [data-invoice]').first().click();
   await page.locator('[data-investigation]').click();
   await page.locator('#investigation-content .data-table').waitFor();
-  assert.match(await page.locator('#investigation-content').innerText(),/Related invoice records/);
+  assert.match(await page.locator('#investigation-content').innerText(),/Related invoice records/i);
   assert.match(await page.locator('#investigation-content').innerText(),/duplicate payment/);
   await capture(page,'invoice-investigation',true);await page.keyboard.press('Escape');
  });

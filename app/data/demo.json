@@ -1,0 +1,3389 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "id": "public-synthetic-demo",
+    "name": "Fictional portfolio demonstration",
+    "mode": "demo",
+    "as_of": "2026-07-02",
+    "period_start": "2026-01-01",
+    "period_end": "2026-06-30",
+    "currency": "USD",
+    "description": "Entirely fictional demonstration created from six public sample TXT/CSV files. Alder, Cobalt, Pilot, Example EPC, people, identifiers, values and findings are invented. This is not MP Materials operating data.",
+    "source_collection": "Six generated synthetic TXT/CSV sources",
+    "date_basis": "Selected invoice service month; weekly workforce subset stated separately",
+    "month_label": "Invoice service month",
+    "latest_source_edit": "2026-07-02",
+    "privacy": "Public synthetic data. No private records were used to generate this fixture."
+  },
+  "coverage": {
+    "files": 6,
+    "unique_contents": 6,
+    "pdf_files": 0,
+    "workbooks": 0,
+    "sheets": 0,
+    "hidden_sheets": 0,
+    "pdf_pages": 0,
+    "unique_pdf_pages": 0,
+    "invoice_files": 2,
+    "invoice_pages": 0,
+    "agreement_files": 1,
+    "unique_agreement_pdfs": 0,
+    "records": 181,
+    "source_columns": 23,
+    "blank_rows_excluded": 0,
+    "all_files_reviewed": true,
+    "all_sheets_profiled": true,
+    "validation_status": "Synthetic arithmetic and evidence locators validated",
+    "review_method": "Deterministic generation from fictional constants. Amounts reconcile across month, project, category and workflow state. Every evidence quotation is checked against an actual sample file.",
+    "limits": [
+      "Six source files only; manifest and demo JSON are metadata, not additional evidence files.",
+      "Two invoice CSV exports contain 18 selected invoices and one repeated copy; these are not issued invoice PDFs.",
+      "No confidential, real customer or real employee data is included.",
+      "No raw badge events, bank payments, production quantities or accepted progress are supplied.",
+      "The twelve weekly workforce buckets cover Q2 only; the financial view spans six months."
+    ],
+    "csv_files": 3,
+    "txt_files": 3,
+    "csv_raw_invoice_line_count": 191,
+    "csv_selected_invoice_line_count": 181
+  },
+  "metrics": {
+    "gross_allocations": 1120000.0,
+    "authorized": 943600.0,
+    "authorized_unaccepted": 457600.0,
+    "accepted_other": 0.0,
+    "invoice_selected": 1120000.0,
+    "invoice_raw": 1260400.0,
+    "invoice_versions_excluded": 140400.0,
+    "credits": 0.0,
+    "gross_allocations_cents": 112000000,
+    "authorized_cents": 94360000,
+    "authorized_unaccepted_cents": 45760000,
+    "accepted_other_cents": 0,
+    "invoice_selected_cents": 112000000,
+    "invoice_raw_cents": 126040000,
+    "invoice_versions_excluded_cents": 14040000,
+    "credits_cents": 0,
+    "people": 30,
+    "po_count": 3,
+    "po_lines": 18,
+    "record_count": 181,
+    "hours": 5879.0,
+    "billable_hours": 5879.0,
+    "invoice_files": 2,
+    "selected_invoice_files": 2,
+    "credit_files": 0,
+    "invoice_count": 18,
+    "invoice_version_count": 19
+  },
+  "breakdown": {
+    "categories": [
+      {
+        "id": "hourly_labor",
+        "name": "Recorded hourly craft labor",
+        "value": 448000.0,
+        "value_cents": 44800000,
+        "color": "#548fe8"
+      },
+      {
+        "id": "other_labor",
+        "name": "Site staff support",
+        "value": 112000.0,
+        "value_cents": 11200000,
+        "color": "#90b6ed"
+      },
+      {
+        "id": "offsite_engineering",
+        "name": "Offsite engineering",
+        "value": 201600.0,
+        "value_cents": 20160000,
+        "color": "#55b7bd"
+      },
+      {
+        "id": "materials_equipment",
+        "name": "Materials and equipment",
+        "value": 246400.0,
+        "value_cents": 24640000,
+        "color": "#c2d5f0"
+      },
+      {
+        "id": "subcontract_labor",
+        "name": "Subcontract labor",
+        "value": 67200.0,
+        "value_cents": 6720000,
+        "color": "#9c9cdd"
+      },
+      {
+        "id": "other_expenses",
+        "name": "Travel and expenses",
+        "value": 44800.0,
+        "value_cents": 4480000,
+        "color": "#e4b77c"
+      }
+    ],
+    "monthly": [
+      {
+        "month": "2026-01",
+        "labor": 74000.0,
+        "greenville": 26640.0,
+        "materials": 32560.0,
+        "other": 14800.0,
+        "total": 148000.0,
+        "cents": {
+          "labor": 7400000,
+          "greenville": 2664000,
+          "materials": 3256000,
+          "other": 1480000,
+          "total": 14800000
+        },
+        "rows": 30,
+        "date_basis": "Fictional invoice service month; all selected workflow states",
+        "partial_month": false
+      },
+      {
+        "month": "2026-02",
+        "labor": 81000.0,
+        "greenville": 29160.0,
+        "materials": 35640.0,
+        "other": 16200.0,
+        "total": 162000.0,
+        "cents": {
+          "labor": 8100000,
+          "greenville": 2916000,
+          "materials": 3564000,
+          "other": 1620000,
+          "total": 16200000
+        },
+        "rows": 30,
+        "date_basis": "Fictional invoice service month; all selected workflow states",
+        "partial_month": false
+      },
+      {
+        "month": "2026-03",
+        "labor": 88000.0,
+        "greenville": 31680.0,
+        "materials": 38720.0,
+        "other": 17600.0,
+        "total": 176000.0,
+        "cents": {
+          "labor": 8800000,
+          "greenville": 3168000,
+          "materials": 3872000,
+          "other": 1760000,
+          "total": 17600000
+        },
+        "rows": 30,
+        "date_basis": "Fictional invoice service month; all selected workflow states",
+        "partial_month": false
+      },
+      {
+        "month": "2026-04",
+        "labor": 96500.0,
+        "greenville": 34740.0,
+        "materials": 42460.0,
+        "other": 19300.0,
+        "total": 193000.0,
+        "cents": {
+          "labor": 9650000,
+          "greenville": 3474000,
+          "materials": 4246000,
+          "other": 1930000,
+          "total": 19300000
+        },
+        "rows": 30,
+        "date_basis": "Fictional invoice service month; all selected workflow states",
+        "partial_month": false
+      },
+      {
+        "month": "2026-05",
+        "labor": 103500.0,
+        "greenville": 37260.0,
+        "materials": 45540.0,
+        "other": 20700.0,
+        "total": 207000.0,
+        "cents": {
+          "labor": 10350000,
+          "greenville": 3726000,
+          "materials": 4554000,
+          "other": 2070000,
+          "total": 20700000
+        },
+        "rows": 31,
+        "date_basis": "Fictional invoice service month; all selected workflow states",
+        "partial_month": false
+      },
+      {
+        "month": "2026-06",
+        "labor": 117000.0,
+        "greenville": 42120.0,
+        "materials": 51480.0,
+        "other": 23400.0,
+        "total": 234000.0,
+        "cents": {
+          "labor": 11700000,
+          "greenville": 4212000,
+          "materials": 5148000,
+          "other": 2340000,
+          "total": 23400000
+        },
+        "rows": 30,
+        "date_basis": "Fictional invoice service month; all selected workflow states",
+        "partial_month": false
+      }
+    ],
+    "projects": [
+      {
+        "id": "alder",
+        "name": "Alder",
+        "value": 672000.0,
+        "value_cents": 67200000,
+        "rows": 60,
+        "hours": 3528.0,
+        "people": 10,
+        "po_count": 1,
+        "metrics": {
+          "gross_allocations": 672000.0,
+          "authorized": 672000.0,
+          "authorized_unaccepted": 380400.0,
+          "accepted_other": 0.0,
+          "invoice_selected": 672000.0,
+          "invoice_raw": 812400.0,
+          "invoice_versions_excluded": 140400.0,
+          "credits": 0.0,
+          "gross_allocations_cents": 67200000,
+          "authorized_cents": 67200000,
+          "authorized_unaccepted_cents": 38040000,
+          "accepted_other_cents": 0,
+          "invoice_selected_cents": 67200000,
+          "invoice_raw_cents": 81240000,
+          "invoice_versions_excluded_cents": 14040000,
+          "credits_cents": 0,
+          "people": 10,
+          "po_count": 1,
+          "po_lines": 6,
+          "record_count": 60,
+          "hours": 3528.0,
+          "billable_hours": 3528.0,
+          "invoice_files": 2,
+          "selected_invoice_files": 2,
+          "credit_files": 0,
+          "invoice_count": 6,
+          "invoice_version_count": 7
+        },
+        "categories": [
+          {
+            "id": "hourly_labor",
+            "name": "Recorded hourly craft labor",
+            "value": 268800.0,
+            "value_cents": 26880000,
+            "color": "#548fe8"
+          },
+          {
+            "id": "other_labor",
+            "name": "Site staff support",
+            "value": 67200.0,
+            "value_cents": 6720000,
+            "color": "#90b6ed"
+          },
+          {
+            "id": "offsite_engineering",
+            "name": "Offsite engineering",
+            "value": 120960.0,
+            "value_cents": 12096000,
+            "color": "#55b7bd"
+          },
+          {
+            "id": "materials_equipment",
+            "name": "Materials and equipment",
+            "value": 147840.0,
+            "value_cents": 14784000,
+            "color": "#c2d5f0"
+          },
+          {
+            "id": "subcontract_labor",
+            "name": "Subcontract labor",
+            "value": 40320.0,
+            "value_cents": 4032000,
+            "color": "#9c9cdd"
+          },
+          {
+            "id": "other_expenses",
+            "name": "Travel and expenses",
+            "value": 26880.0,
+            "value_cents": 2688000,
+            "color": "#e4b77c"
+          }
+        ],
+        "states": [
+          {
+            "name": "Accepted",
+            "value": 291600.0,
+            "value_cents": 29160000,
+            "rows": 30
+          },
+          {
+            "name": "Authorized",
+            "value": 380400.0,
+            "value_cents": 38040000,
+            "rows": 30
+          }
+        ]
+      },
+      {
+        "id": "cobalt",
+        "name": "Cobalt",
+        "value": 336000.0,
+        "value_cents": 33600000,
+        "rows": 61,
+        "hours": 1763.0,
+        "people": 10,
+        "po_count": 1,
+        "metrics": {
+          "gross_allocations": 336000.0,
+          "authorized": 203700.0,
+          "authorized_unaccepted": 57900.0,
+          "accepted_other": 0.0,
+          "invoice_selected": 336000.0,
+          "invoice_raw": 336000.0,
+          "invoice_versions_excluded": 0.0,
+          "credits": 0.0,
+          "gross_allocations_cents": 33600000,
+          "authorized_cents": 20370000,
+          "authorized_unaccepted_cents": 5790000,
+          "accepted_other_cents": 0,
+          "invoice_selected_cents": 33600000,
+          "invoice_raw_cents": 33600000,
+          "invoice_versions_excluded_cents": 0,
+          "credits_cents": 0,
+          "people": 10,
+          "po_count": 1,
+          "po_lines": 6,
+          "record_count": 61,
+          "hours": 1763.0,
+          "billable_hours": 1763.0,
+          "invoice_files": 2,
+          "selected_invoice_files": 2,
+          "credit_files": 0,
+          "invoice_count": 6,
+          "invoice_version_count": 6
+        },
+        "categories": [
+          {
+            "id": "hourly_labor",
+            "name": "Recorded hourly craft labor",
+            "value": 134400.0,
+            "value_cents": 13440000,
+            "color": "#548fe8"
+          },
+          {
+            "id": "other_labor",
+            "name": "Site staff support",
+            "value": 33600.0,
+            "value_cents": 3360000,
+            "color": "#90b6ed"
+          },
+          {
+            "id": "offsite_engineering",
+            "name": "Offsite engineering",
+            "value": 60480.0,
+            "value_cents": 6048000,
+            "color": "#55b7bd"
+          },
+          {
+            "id": "materials_equipment",
+            "name": "Materials and equipment",
+            "value": 73920.0,
+            "value_cents": 7392000,
+            "color": "#c2d5f0"
+          },
+          {
+            "id": "subcontract_labor",
+            "name": "Subcontract labor",
+            "value": 20160.0,
+            "value_cents": 2016000,
+            "color": "#9c9cdd"
+          },
+          {
+            "id": "other_expenses",
+            "name": "Travel and expenses",
+            "value": 13440.0,
+            "value_cents": 1344000,
+            "color": "#e4b77c"
+          }
+        ],
+        "states": [
+          {
+            "name": "Accepted",
+            "value": 145800.0,
+            "value_cents": 14580000,
+            "rows": 30
+          },
+          {
+            "name": "Authorized",
+            "value": 57900.0,
+            "value_cents": 5790000,
+            "rows": 10
+          },
+          {
+            "name": "Submitted",
+            "value": 132300.0,
+            "value_cents": 13230000,
+            "rows": 21
+          }
+        ]
+      },
+      {
+        "id": "pilot",
+        "name": "Pilot",
+        "value": 112000.0,
+        "value_cents": 11200000,
+        "rows": 60,
+        "hours": 588.0,
+        "people": 10,
+        "po_count": 1,
+        "metrics": {
+          "gross_allocations": 112000.0,
+          "authorized": 67900.0,
+          "authorized_unaccepted": 19300.0,
+          "accepted_other": 0.0,
+          "invoice_selected": 112000.0,
+          "invoice_raw": 112000.0,
+          "invoice_versions_excluded": 0.0,
+          "credits": 0.0,
+          "gross_allocations_cents": 11200000,
+          "authorized_cents": 6790000,
+          "authorized_unaccepted_cents": 1930000,
+          "accepted_other_cents": 0,
+          "invoice_selected_cents": 11200000,
+          "invoice_raw_cents": 11200000,
+          "invoice_versions_excluded_cents": 0,
+          "credits_cents": 0,
+          "people": 10,
+          "po_count": 1,
+          "po_lines": 6,
+          "record_count": 60,
+          "hours": 588.0,
+          "billable_hours": 588.0,
+          "invoice_files": 2,
+          "selected_invoice_files": 2,
+          "credit_files": 0,
+          "invoice_count": 6,
+          "invoice_version_count": 6
+        },
+        "categories": [
+          {
+            "id": "hourly_labor",
+            "name": "Recorded hourly craft labor",
+            "value": 44800.0,
+            "value_cents": 4480000,
+            "color": "#548fe8"
+          },
+          {
+            "id": "other_labor",
+            "name": "Site staff support",
+            "value": 11200.0,
+            "value_cents": 1120000,
+            "color": "#90b6ed"
+          },
+          {
+            "id": "offsite_engineering",
+            "name": "Offsite engineering",
+            "value": 20160.0,
+            "value_cents": 2016000,
+            "color": "#55b7bd"
+          },
+          {
+            "id": "materials_equipment",
+            "name": "Materials and equipment",
+            "value": 24640.0,
+            "value_cents": 2464000,
+            "color": "#c2d5f0"
+          },
+          {
+            "id": "subcontract_labor",
+            "name": "Subcontract labor",
+            "value": 6720.0,
+            "value_cents": 672000,
+            "color": "#9c9cdd"
+          },
+          {
+            "id": "other_expenses",
+            "name": "Travel and expenses",
+            "value": 4480.0,
+            "value_cents": 448000,
+            "color": "#e4b77c"
+          }
+        ],
+        "states": [
+          {
+            "name": "Accepted",
+            "value": 48600.0,
+            "value_cents": 4860000,
+            "rows": 30
+          },
+          {
+            "name": "Authorized",
+            "value": 19300.0,
+            "value_cents": 1930000,
+            "rows": 10
+          },
+          {
+            "name": "Submitted",
+            "value": 20700.0,
+            "value_cents": 2070000,
+            "rows": 10
+          },
+          {
+            "name": "Draft",
+            "value": 23400.0,
+            "value_cents": 2340000,
+            "rows": 10
+          }
+        ]
+      }
+    ],
+    "states": [
+      {
+        "name": "Accepted",
+        "value": 486000.0,
+        "value_cents": 48600000,
+        "rows": 90
+      },
+      {
+        "name": "Authorized",
+        "value": 457600.0,
+        "value_cents": 45760000,
+        "rows": 50
+      },
+      {
+        "name": "Submitted",
+        "value": 153000.0,
+        "value_cents": 15300000,
+        "rows": 31
+      },
+      {
+        "name": "Draft",
+        "value": 23400.0,
+        "value_cents": 2340000,
+        "rows": 10
+      }
+    ],
+    "monthly_by_project": {
+      "alder": [
+        {
+          "month": "2026-01",
+          "labor": 44400.0,
+          "greenville": 15984.0,
+          "materials": 19536.0,
+          "other": 8880.0,
+          "total": 88800.0,
+          "cents": {
+            "labor": 4440000,
+            "greenville": 1598400,
+            "materials": 1953600,
+            "other": 888000,
+            "total": 8880000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-02",
+          "labor": 48600.0,
+          "greenville": 17496.0,
+          "materials": 21384.0,
+          "other": 9720.0,
+          "total": 97200.0,
+          "cents": {
+            "labor": 4860000,
+            "greenville": 1749600,
+            "materials": 2138400,
+            "other": 972000,
+            "total": 9720000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-03",
+          "labor": 52800.0,
+          "greenville": 19008.0,
+          "materials": 23232.0,
+          "other": 10560.0,
+          "total": 105600.0,
+          "cents": {
+            "labor": 5280000,
+            "greenville": 1900800,
+            "materials": 2323200,
+            "other": 1056000,
+            "total": 10560000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-04",
+          "labor": 57900.0,
+          "greenville": 20844.0,
+          "materials": 25476.0,
+          "other": 11580.0,
+          "total": 115800.0,
+          "cents": {
+            "labor": 5790000,
+            "greenville": 2084400,
+            "materials": 2547600,
+            "other": 1158000,
+            "total": 11580000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-05",
+          "labor": 62100.0,
+          "greenville": 22356.0,
+          "materials": 27324.0,
+          "other": 12420.0,
+          "total": 124200.0,
+          "cents": {
+            "labor": 6210000,
+            "greenville": 2235600,
+            "materials": 2732400,
+            "other": 1242000,
+            "total": 12420000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-06",
+          "labor": 70200.0,
+          "greenville": 25272.0,
+          "materials": 30888.0,
+          "other": 14040.0,
+          "total": 140400.0,
+          "cents": {
+            "labor": 7020000,
+            "greenville": 2527200,
+            "materials": 3088800,
+            "other": 1404000,
+            "total": 14040000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        }
+      ],
+      "cobalt": [
+        {
+          "month": "2026-01",
+          "labor": 22200.0,
+          "greenville": 7992.0,
+          "materials": 9768.0,
+          "other": 4440.0,
+          "total": 44400.0,
+          "cents": {
+            "labor": 2220000,
+            "greenville": 799200,
+            "materials": 976800,
+            "other": 444000,
+            "total": 4440000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-02",
+          "labor": 24300.0,
+          "greenville": 8748.0,
+          "materials": 10692.0,
+          "other": 4860.0,
+          "total": 48600.0,
+          "cents": {
+            "labor": 2430000,
+            "greenville": 874800,
+            "materials": 1069200,
+            "other": 486000,
+            "total": 4860000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-03",
+          "labor": 26400.0,
+          "greenville": 9504.0,
+          "materials": 11616.0,
+          "other": 5280.0,
+          "total": 52800.0,
+          "cents": {
+            "labor": 2640000,
+            "greenville": 950400,
+            "materials": 1161600,
+            "other": 528000,
+            "total": 5280000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-04",
+          "labor": 28950.0,
+          "greenville": 10422.0,
+          "materials": 12738.0,
+          "other": 5790.0,
+          "total": 57900.0,
+          "cents": {
+            "labor": 2895000,
+            "greenville": 1042200,
+            "materials": 1273800,
+            "other": 579000,
+            "total": 5790000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-05",
+          "labor": 31050.0,
+          "greenville": 11178.0,
+          "materials": 13662.0,
+          "other": 6210.0,
+          "total": 62100.0,
+          "cents": {
+            "labor": 3105000,
+            "greenville": 1117800,
+            "materials": 1366200,
+            "other": 621000,
+            "total": 6210000
+          },
+          "rows": 11,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-06",
+          "labor": 35100.0,
+          "greenville": 12636.0,
+          "materials": 15444.0,
+          "other": 7020.0,
+          "total": 70200.0,
+          "cents": {
+            "labor": 3510000,
+            "greenville": 1263600,
+            "materials": 1544400,
+            "other": 702000,
+            "total": 7020000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        }
+      ],
+      "pilot": [
+        {
+          "month": "2026-01",
+          "labor": 7400.0,
+          "greenville": 2664.0,
+          "materials": 3256.0,
+          "other": 1480.0,
+          "total": 14800.0,
+          "cents": {
+            "labor": 740000,
+            "greenville": 266400,
+            "materials": 325600,
+            "other": 148000,
+            "total": 1480000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-02",
+          "labor": 8100.0,
+          "greenville": 2916.0,
+          "materials": 3564.0,
+          "other": 1620.0,
+          "total": 16200.0,
+          "cents": {
+            "labor": 810000,
+            "greenville": 291600,
+            "materials": 356400,
+            "other": 162000,
+            "total": 1620000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-03",
+          "labor": 8800.0,
+          "greenville": 3168.0,
+          "materials": 3872.0,
+          "other": 1760.0,
+          "total": 17600.0,
+          "cents": {
+            "labor": 880000,
+            "greenville": 316800,
+            "materials": 387200,
+            "other": 176000,
+            "total": 1760000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-04",
+          "labor": 9650.0,
+          "greenville": 3474.0,
+          "materials": 4246.0,
+          "other": 1930.0,
+          "total": 19300.0,
+          "cents": {
+            "labor": 965000,
+            "greenville": 347400,
+            "materials": 424600,
+            "other": 193000,
+            "total": 1930000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-05",
+          "labor": 10350.0,
+          "greenville": 3726.0,
+          "materials": 4554.0,
+          "other": 2070.0,
+          "total": 20700.0,
+          "cents": {
+            "labor": 1035000,
+            "greenville": 372600,
+            "materials": 455400,
+            "other": 207000,
+            "total": 2070000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        },
+        {
+          "month": "2026-06",
+          "labor": 11700.0,
+          "greenville": 4212.0,
+          "materials": 5148.0,
+          "other": 2340.0,
+          "total": 23400.0,
+          "cents": {
+            "labor": 1170000,
+            "greenville": 421200,
+            "materials": 514800,
+            "other": 234000,
+            "total": 2340000
+          },
+          "rows": 10,
+          "date_basis": "Fictional invoice service month; all selected workflow states",
+          "partial_month": false
+        }
+      ]
+    },
+    "monthly_label": "Selected invoice service month (fictional)"
+  },
+  "workforce": {
+    "weekly": [
+      {
+        "week": "2026-04-06",
+        "hours": 253.3125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 24.125,
+        "timekeeper_cost": 1447.5,
+        "craft_hours": 193.0,
+        "staff_hours": 60.3125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 24125.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-04-13",
+        "hours": 253.3125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 24.125,
+        "timekeeper_cost": 1447.5,
+        "craft_hours": 193.0,
+        "staff_hours": 60.3125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 24125.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-04-20",
+        "hours": 253.3125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 24.125,
+        "timekeeper_cost": 1447.5,
+        "craft_hours": 193.0,
+        "staff_hours": 60.3125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 24125.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-04-27",
+        "hours": 253.3125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 24.125,
+        "timekeeper_cost": 1447.5,
+        "craft_hours": 193.0,
+        "staff_hours": 60.3125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 24125.0,
+        "partial_week": true
+      },
+      {
+        "week": "2026-05-04",
+        "hours": 271.6875,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 25.875,
+        "timekeeper_cost": 1552.5,
+        "craft_hours": 207.0,
+        "staff_hours": 64.6875,
+        "workers_per_timekeeper": 9.0,
+        "cost": 25875.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-05-11",
+        "hours": 271.6875,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 25.875,
+        "timekeeper_cost": 1552.5,
+        "craft_hours": 207.0,
+        "staff_hours": 64.6875,
+        "workers_per_timekeeper": 9.0,
+        "cost": 25875.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-05-18",
+        "hours": 270.6875,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 25.875,
+        "timekeeper_cost": 1552.5,
+        "craft_hours": 206.0,
+        "staff_hours": 64.6875,
+        "workers_per_timekeeper": 9.0,
+        "cost": 25875.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-05-25",
+        "hours": 271.6875,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 25.875,
+        "timekeeper_cost": 1552.5,
+        "craft_hours": 207.0,
+        "staff_hours": 64.6875,
+        "workers_per_timekeeper": 9.0,
+        "cost": 25875.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-06-01",
+        "hours": 307.125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 29.25,
+        "timekeeper_cost": 1755.0,
+        "craft_hours": 234.0,
+        "staff_hours": 73.125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 29250.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-06-08",
+        "hours": 307.125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 29.25,
+        "timekeeper_cost": 1755.0,
+        "craft_hours": 234.0,
+        "staff_hours": 73.125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 29250.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-06-15",
+        "hours": 307.125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 29.25,
+        "timekeeper_cost": 1755.0,
+        "craft_hours": 234.0,
+        "staff_hours": 73.125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 29250.0,
+        "partial_week": false
+      },
+      {
+        "week": "2026-06-22",
+        "hours": 307.125,
+        "people": 30,
+        "timekeepers": 3,
+        "timekeeper_hours": 29.25,
+        "timekeeper_cost": 1755.0,
+        "craft_hours": 234.0,
+        "staff_hours": 73.125,
+        "workers_per_timekeeper": 9.0,
+        "cost": 29250.0,
+        "partial_week": false
+      }
+    ],
+    "roles": [
+      {
+        "role": "Craft technician",
+        "hours": 2240.0,
+        "cost": 224000.0,
+        "cost_cents": 22400000,
+        "people": 12
+      },
+      {
+        "role": "Foreman",
+        "hours": 1119.0,
+        "cost": 134400.0,
+        "cost_cents": 13440000,
+        "people": 3
+      },
+      {
+        "role": "Apprentice",
+        "hours": 1120.0,
+        "cost": 89600.0,
+        "cost_cents": 8960000,
+        "people": 6
+      },
+      {
+        "role": "Site coordinator",
+        "hours": 560.0,
+        "cost": 56000.0,
+        "cost_cents": 5600000,
+        "people": 3
+      },
+      {
+        "role": "Timekeeper",
+        "hours": 560.0,
+        "cost": 33600.0,
+        "cost_cents": 3360000,
+        "people": 3
+      },
+      {
+        "role": "Document controller",
+        "hours": 280.0,
+        "cost": 22400.0,
+        "cost_cents": 2240000,
+        "people": 3
+      }
+    ],
+    "holiday": {
+      "name": "Illustrative Memorial Day approval",
+      "date": "2026-05-25",
+      "week_start": "2026-05-25",
+      "week_end": "2026-05-31",
+      "hours": 24.0,
+      "people": 4,
+      "amount": 2400.0,
+      "amount_cents": 240000,
+      "craft_hours": 24.0,
+      "staff_hours": 0.0,
+      "straight_time_hours": 24.0,
+      "overtime_hours": 0.0,
+      "double_time_hours": 0.0,
+      "states": [
+        {
+          "name": "Authorized",
+          "value": 1200.0,
+          "value_cents": 120000,
+          "rows": 2
+        },
+        {
+          "name": "Submitted",
+          "value": 1200.0,
+          "value_cents": 120000,
+          "rows": 2
+        }
+      ],
+      "records": [
+        {
+          "person": "ALD-TECH-01",
+          "role": "Craft technician",
+          "project": "alder",
+          "date": "2026-05-25",
+          "hours": 6.0,
+          "cost": 600.0,
+          "state": "Authorized",
+          "source_id": "S006",
+          "locator": "Line 88"
+        },
+        {
+          "person": "ALD-TECH-02",
+          "role": "Craft technician",
+          "project": "alder",
+          "date": "2026-05-25",
+          "hours": 6.0,
+          "cost": 600.0,
+          "state": "Authorized",
+          "source_id": "S006",
+          "locator": "Line 89"
+        },
+        {
+          "person": "COB-TECH-01",
+          "role": "Craft technician",
+          "project": "cobalt",
+          "date": "2026-05-25",
+          "hours": 6.0,
+          "cost": 600.0,
+          "state": "Submitted",
+          "source_id": "S006",
+          "locator": "Line 90"
+        },
+        {
+          "person": "PIL-TECH-01",
+          "role": "Craft technician",
+          "project": "pilot",
+          "date": "2026-05-25",
+          "hours": 6.0,
+          "cost": 600.0,
+          "state": "Submitted",
+          "source_id": "S006",
+          "locator": "Line 91"
+        }
+      ],
+      "week": {
+        "hours": 271.6875,
+        "people": 30,
+        "amount": 25875.0,
+        "daily": [
+          {
+            "date": "2026-05-25",
+            "hours": 24.0,
+            "people": 4,
+            "cost": 2400.0,
+            "craft_hours": 24.0,
+            "staff_hours": 0.0
+          }
+        ]
+      },
+      "limit": "Fictional approval illustrates why a holiday date alone is not an exception. Only the holiday has daily detail; remaining weekly hours have no daily breakdown. No raw badge events or payment proof are included."
+    },
+    "daily_outliers": [],
+    "weekly_by_project": {
+      "alder": [
+        {
+          "week": "2026-04-06",
+          "hours": 151.9875,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 14.475,
+          "timekeeper_cost": 868.5,
+          "craft_hours": 115.8,
+          "staff_hours": 36.1875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 14475.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-13",
+          "hours": 151.9875,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 14.475,
+          "timekeeper_cost": 868.5,
+          "craft_hours": 115.8,
+          "staff_hours": 36.1875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 14475.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-20",
+          "hours": 151.9875,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 14.475,
+          "timekeeper_cost": 868.5,
+          "craft_hours": 115.8,
+          "staff_hours": 36.1875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 14475.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-27",
+          "hours": 151.9875,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 14.475,
+          "timekeeper_cost": 868.5,
+          "craft_hours": 115.8,
+          "staff_hours": 36.1875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 14475.0,
+          "partial_week": true
+        },
+        {
+          "week": "2026-05-04",
+          "hours": 163.0125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 15.525,
+          "timekeeper_cost": 931.5,
+          "craft_hours": 124.2,
+          "staff_hours": 38.8125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 15525.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-11",
+          "hours": 163.0125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 15.525,
+          "timekeeper_cost": 931.5,
+          "craft_hours": 124.2,
+          "staff_hours": 38.8125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 15525.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-18",
+          "hours": 163.0125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 15.525,
+          "timekeeper_cost": 931.5,
+          "craft_hours": 124.2,
+          "staff_hours": 38.8125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 15525.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-25",
+          "hours": 163.0125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 15.525,
+          "timekeeper_cost": 931.5,
+          "craft_hours": 124.2,
+          "staff_hours": 38.8125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 15525.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-01",
+          "hours": 184.275,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 17.55,
+          "timekeeper_cost": 1053.0,
+          "craft_hours": 140.4,
+          "staff_hours": 43.875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 17550.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-08",
+          "hours": 184.275,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 17.55,
+          "timekeeper_cost": 1053.0,
+          "craft_hours": 140.4,
+          "staff_hours": 43.875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 17550.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-15",
+          "hours": 184.275,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 17.55,
+          "timekeeper_cost": 1053.0,
+          "craft_hours": 140.4,
+          "staff_hours": 43.875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 17550.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-22",
+          "hours": 184.275,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 17.55,
+          "timekeeper_cost": 1053.0,
+          "craft_hours": 140.4,
+          "staff_hours": 43.875,
+          "workers_per_timekeeper": 9.0,
+          "cost": 17550.0,
+          "partial_week": false
+        }
+      ],
+      "cobalt": [
+        {
+          "week": "2026-04-06",
+          "hours": 75.9938,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.2375,
+          "timekeeper_cost": 434.25,
+          "craft_hours": 57.9,
+          "staff_hours": 18.0938,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7237.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-13",
+          "hours": 75.9938,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.2375,
+          "timekeeper_cost": 434.25,
+          "craft_hours": 57.9,
+          "staff_hours": 18.0938,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7237.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-20",
+          "hours": 75.9938,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.2375,
+          "timekeeper_cost": 434.25,
+          "craft_hours": 57.9,
+          "staff_hours": 18.0938,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7237.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-27",
+          "hours": 75.9938,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.2375,
+          "timekeeper_cost": 434.25,
+          "craft_hours": 57.9,
+          "staff_hours": 18.0938,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7237.5,
+          "partial_week": true
+        },
+        {
+          "week": "2026-05-04",
+          "hours": 81.5062,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.7625,
+          "timekeeper_cost": 465.75,
+          "craft_hours": 62.1,
+          "staff_hours": 19.4062,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7762.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-11",
+          "hours": 81.5062,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.7625,
+          "timekeeper_cost": 465.75,
+          "craft_hours": 62.1,
+          "staff_hours": 19.4062,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7762.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-18",
+          "hours": 80.5062,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.7625,
+          "timekeeper_cost": 465.75,
+          "craft_hours": 61.1,
+          "staff_hours": 19.4062,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7762.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-25",
+          "hours": 81.5062,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 7.7625,
+          "timekeeper_cost": 465.75,
+          "craft_hours": 62.1,
+          "staff_hours": 19.4062,
+          "workers_per_timekeeper": 9.0,
+          "cost": 7762.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-01",
+          "hours": 92.1375,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 8.775,
+          "timekeeper_cost": 526.5,
+          "craft_hours": 70.2,
+          "staff_hours": 21.9375,
+          "workers_per_timekeeper": 9.0,
+          "cost": 8775.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-08",
+          "hours": 92.1375,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 8.775,
+          "timekeeper_cost": 526.5,
+          "craft_hours": 70.2,
+          "staff_hours": 21.9375,
+          "workers_per_timekeeper": 9.0,
+          "cost": 8775.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-15",
+          "hours": 92.1375,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 8.775,
+          "timekeeper_cost": 526.5,
+          "craft_hours": 70.2,
+          "staff_hours": 21.9375,
+          "workers_per_timekeeper": 9.0,
+          "cost": 8775.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-22",
+          "hours": 92.1375,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 8.775,
+          "timekeeper_cost": 526.5,
+          "craft_hours": 70.2,
+          "staff_hours": 21.9375,
+          "workers_per_timekeeper": 9.0,
+          "cost": 8775.0,
+          "partial_week": false
+        }
+      ],
+      "pilot": [
+        {
+          "week": "2026-04-06",
+          "hours": 25.3312,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.4125,
+          "timekeeper_cost": 144.75,
+          "craft_hours": 19.3,
+          "staff_hours": 6.0312,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2412.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-13",
+          "hours": 25.3312,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.4125,
+          "timekeeper_cost": 144.75,
+          "craft_hours": 19.3,
+          "staff_hours": 6.0312,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2412.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-20",
+          "hours": 25.3312,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.4125,
+          "timekeeper_cost": 144.75,
+          "craft_hours": 19.3,
+          "staff_hours": 6.0312,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2412.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-04-27",
+          "hours": 25.3312,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.4125,
+          "timekeeper_cost": 144.75,
+          "craft_hours": 19.3,
+          "staff_hours": 6.0312,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2412.5,
+          "partial_week": true
+        },
+        {
+          "week": "2026-05-04",
+          "hours": 27.1688,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.5875,
+          "timekeeper_cost": 155.25,
+          "craft_hours": 20.7,
+          "staff_hours": 6.4688,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2587.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-11",
+          "hours": 27.1688,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.5875,
+          "timekeeper_cost": 155.25,
+          "craft_hours": 20.7,
+          "staff_hours": 6.4688,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2587.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-18",
+          "hours": 27.1688,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.5875,
+          "timekeeper_cost": 155.25,
+          "craft_hours": 20.7,
+          "staff_hours": 6.4688,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2587.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-05-25",
+          "hours": 27.1688,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.5875,
+          "timekeeper_cost": 155.25,
+          "craft_hours": 20.7,
+          "staff_hours": 6.4688,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2587.5,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-01",
+          "hours": 30.7125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.925,
+          "timekeeper_cost": 175.5,
+          "craft_hours": 23.4,
+          "staff_hours": 7.3125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2925.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-08",
+          "hours": 30.7125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.925,
+          "timekeeper_cost": 175.5,
+          "craft_hours": 23.4,
+          "staff_hours": 7.3125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2925.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-15",
+          "hours": 30.7125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.925,
+          "timekeeper_cost": 175.5,
+          "craft_hours": 23.4,
+          "staff_hours": 7.3125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2925.0,
+          "partial_week": false
+        },
+        {
+          "week": "2026-06-22",
+          "hours": 30.7125,
+          "people": 10,
+          "timekeepers": 1,
+          "timekeeper_hours": 2.925,
+          "timekeeper_cost": 175.5,
+          "craft_hours": 23.4,
+          "staff_hours": 7.3125,
+          "workers_per_timekeeper": 9.0,
+          "cost": 2925.0,
+          "partial_week": false
+        }
+      ]
+    },
+    "roles_by_project": {
+      "alder": [
+        {
+          "role": "Craft technician",
+          "hours": 1344.0,
+          "cost": 134400.0,
+          "cost_cents": 13440000,
+          "people": 4
+        },
+        {
+          "role": "Foreman",
+          "hours": 672.0,
+          "cost": 80640.0,
+          "cost_cents": 8064000,
+          "people": 1
+        },
+        {
+          "role": "Apprentice",
+          "hours": 672.0,
+          "cost": 53760.0,
+          "cost_cents": 5376000,
+          "people": 2
+        },
+        {
+          "role": "Site coordinator",
+          "hours": 336.0,
+          "cost": 33600.0,
+          "cost_cents": 3360000,
+          "people": 1
+        },
+        {
+          "role": "Timekeeper",
+          "hours": 336.0,
+          "cost": 20160.0,
+          "cost_cents": 2016000,
+          "people": 1
+        },
+        {
+          "role": "Document controller",
+          "hours": 168.0,
+          "cost": 13440.0,
+          "cost_cents": 1344000,
+          "people": 1
+        }
+      ],
+      "cobalt": [
+        {
+          "role": "Craft technician",
+          "hours": 672.0,
+          "cost": 67200.0,
+          "cost_cents": 6720000,
+          "people": 4
+        },
+        {
+          "role": "Foreman",
+          "hours": 335.0,
+          "cost": 40320.0,
+          "cost_cents": 4032000,
+          "people": 1
+        },
+        {
+          "role": "Apprentice",
+          "hours": 336.0,
+          "cost": 26880.0,
+          "cost_cents": 2688000,
+          "people": 2
+        },
+        {
+          "role": "Site coordinator",
+          "hours": 168.0,
+          "cost": 16800.0,
+          "cost_cents": 1680000,
+          "people": 1
+        },
+        {
+          "role": "Timekeeper",
+          "hours": 168.0,
+          "cost": 10080.0,
+          "cost_cents": 1008000,
+          "people": 1
+        },
+        {
+          "role": "Document controller",
+          "hours": 84.0,
+          "cost": 6720.0,
+          "cost_cents": 672000,
+          "people": 1
+        }
+      ],
+      "pilot": [
+        {
+          "role": "Craft technician",
+          "hours": 224.0,
+          "cost": 22400.0,
+          "cost_cents": 2240000,
+          "people": 4
+        },
+        {
+          "role": "Foreman",
+          "hours": 112.0,
+          "cost": 13440.0,
+          "cost_cents": 1344000,
+          "people": 1
+        },
+        {
+          "role": "Apprentice",
+          "hours": 112.0,
+          "cost": 8960.0,
+          "cost_cents": 896000,
+          "people": 2
+        },
+        {
+          "role": "Site coordinator",
+          "hours": 56.0,
+          "cost": 5600.0,
+          "cost_cents": 560000,
+          "people": 1
+        },
+        {
+          "role": "Timekeeper",
+          "hours": 56.0,
+          "cost": 3360.0,
+          "cost_cents": 336000,
+          "people": 1
+        },
+        {
+          "role": "Document controller",
+          "hours": 28.0,
+          "cost": 2240.0,
+          "cost_cents": 224000,
+          "people": 1
+        }
+      ]
+    },
+    "holiday_by_project": {
+      "alder": {
+        "name": "Illustrative Memorial Day approval",
+        "date": "2026-05-25",
+        "week_start": "2026-05-25",
+        "week_end": "2026-05-31",
+        "hours": 12.0,
+        "people": 2,
+        "amount": 1200.0,
+        "amount_cents": 120000,
+        "craft_hours": 12.0,
+        "staff_hours": 0.0,
+        "straight_time_hours": 12.0,
+        "overtime_hours": 0.0,
+        "double_time_hours": 0.0,
+        "states": [
+          {
+            "name": "Authorized",
+            "value": 1200.0,
+            "value_cents": 120000,
+            "rows": 2
+          }
+        ],
+        "records": [
+          {
+            "person": "ALD-TECH-01",
+            "role": "Craft technician",
+            "project": "alder",
+            "date": "2026-05-25",
+            "hours": 6.0,
+            "cost": 600.0,
+            "state": "Authorized",
+            "source_id": "S006",
+            "locator": "Line 88"
+          },
+          {
+            "person": "ALD-TECH-02",
+            "role": "Craft technician",
+            "project": "alder",
+            "date": "2026-05-25",
+            "hours": 6.0,
+            "cost": 600.0,
+            "state": "Authorized",
+            "source_id": "S006",
+            "locator": "Line 89"
+          }
+        ],
+        "week": {
+          "hours": 163.0125,
+          "people": 10,
+          "amount": 15525.0,
+          "daily": [
+            {
+              "date": "2026-05-25",
+              "hours": 12.0,
+              "people": 2,
+              "cost": 1200.0,
+              "craft_hours": 12.0,
+              "staff_hours": 0.0
+            }
+          ]
+        },
+        "limit": "Fictional approval illustrates why a holiday date alone is not an exception. Only the holiday has daily detail; remaining weekly hours have no daily breakdown. No raw badge events or payment proof are included."
+      },
+      "cobalt": {
+        "name": "Illustrative Memorial Day approval",
+        "date": "2026-05-25",
+        "week_start": "2026-05-25",
+        "week_end": "2026-05-31",
+        "hours": 6.0,
+        "people": 1,
+        "amount": 600.0,
+        "amount_cents": 60000,
+        "craft_hours": 6.0,
+        "staff_hours": 0.0,
+        "straight_time_hours": 6.0,
+        "overtime_hours": 0.0,
+        "double_time_hours": 0.0,
+        "states": [
+          {
+            "name": "Submitted",
+            "value": 600.0,
+            "value_cents": 60000,
+            "rows": 1
+          }
+        ],
+        "records": [
+          {
+            "person": "COB-TECH-01",
+            "role": "Craft technician",
+            "project": "cobalt",
+            "date": "2026-05-25",
+            "hours": 6.0,
+            "cost": 600.0,
+            "state": "Submitted",
+            "source_id": "S006",
+            "locator": "Line 90"
+          }
+        ],
+        "week": {
+          "hours": 81.5062,
+          "people": 10,
+          "amount": 7762.5,
+          "daily": [
+            {
+              "date": "2026-05-25",
+              "hours": 6.0,
+              "people": 1,
+              "cost": 600.0,
+              "craft_hours": 6.0,
+              "staff_hours": 0.0
+            }
+          ]
+        },
+        "limit": "Fictional approval illustrates why a holiday date alone is not an exception. Only the holiday has daily detail; remaining weekly hours have no daily breakdown. No raw badge events or payment proof are included."
+      },
+      "pilot": {
+        "name": "Illustrative Memorial Day approval",
+        "date": "2026-05-25",
+        "week_start": "2026-05-25",
+        "week_end": "2026-05-31",
+        "hours": 6.0,
+        "people": 1,
+        "amount": 600.0,
+        "amount_cents": 60000,
+        "craft_hours": 6.0,
+        "staff_hours": 0.0,
+        "straight_time_hours": 6.0,
+        "overtime_hours": 0.0,
+        "double_time_hours": 0.0,
+        "states": [
+          {
+            "name": "Submitted",
+            "value": 600.0,
+            "value_cents": 60000,
+            "rows": 1
+          }
+        ],
+        "records": [
+          {
+            "person": "PIL-TECH-01",
+            "role": "Craft technician",
+            "project": "pilot",
+            "date": "2026-05-25",
+            "hours": 6.0,
+            "cost": 600.0,
+            "state": "Submitted",
+            "source_id": "S006",
+            "locator": "Line 91"
+          }
+        ],
+        "week": {
+          "hours": 27.1688,
+          "people": 10,
+          "amount": 2587.5,
+          "daily": [
+            {
+              "date": "2026-05-25",
+              "hours": 6.0,
+              "people": 1,
+              "cost": 600.0,
+              "craft_hours": 6.0,
+              "staff_hours": 0.0
+            }
+          ]
+        },
+        "limit": "Fictional approval illustrates why a holiday date alone is not an exception. Only the holiday has daily detail; remaining weekly hours have no daily breakdown. No raw badge events or payment proof are included."
+      }
+    },
+    "daily_outliers_basis": "No complete person-day or person-week ledger is supplied. Individual time outlier screening is not available in this fixture.",
+    "timekeeper_totals": {
+      "people": 3,
+      "hours": 560.0,
+      "cost": 33600.0
+    },
+    "weekly_hours_over80_count": 0,
+    "max_weekly_hours": 0.0,
+    "daily_hours_over24_count": 0,
+    "outlier_screen_status": "Not evaluated: aggregate role rows only",
+    "weekly_period_start": "2026-04-06",
+    "weekly_period_end": "2026-06-28",
+    "weekly_scope_note": "Twelve Q2 reporting buckets. Weekly onsite cost totals 317000.00, a subset of six-month onsite cost 560000.00. Role totals cover the full six months."
+  },
+  "findings": [
+    {
+      "id": "DEMO-01",
+      "title": "One foreman line differs from the effective rate",
+      "classification": "source_conflict",
+      "priority": "high",
+      "applicable_project_ids": [
+        "cobalt"
+      ],
+      "summary": "Twenty May hours use 126.00 per hour while the approved sample schedule specifies 120.00.",
+      "explanation": "The selected line is 2520.00. Applying the approved fictional rate to its 20.00 hours produces 2400.00, a 120.00 difference. A draft August rate does not apply to May service.",
+      "implication": "An effective-date and approval check distinguishes a measurable rate difference from an unexplained total-cost movement.",
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV row 45",
+          "quote": "Rate illustration: 20.00 foreman hours at 126.00",
+          "kind": "source"
+        },
+        {
+          "source_id": "S005",
+          "locator": "CSV row 3",
+          "quote": "Foreman,2026-01-01,2026-06-30,120.00,180.00,Approved for synthetic example",
+          "kind": "source"
+        },
+        {
+          "source_id": "S006",
+          "locator": "Line 9",
+          "quote": "No amendment is included. The rate difference is 120.00; payment and recoverability are not established.",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "Entirely fictional illustrative case.",
+        "An amendment outside this pack could explain the line.",
+        "A rate difference is not a demonstrated payment or recoverable saving."
+      ],
+      "amount": 120.0,
+      "amount_cents": 12000,
+      "amount_label": "Illustrative rate difference",
+      "project": "Cobalt",
+      "category": "Effective rates",
+      "review_classification": "source_conflict",
+      "next_action": "Inspect the linked evidence and its stated scope.",
+      "status": "Illustrative",
+      "scope_note": "Sample evidence only; not a finding about MP Materials or a real contractor."
+    },
+    {
+      "id": "DEMO-02",
+      "title": "Cobalt travel support is incomplete",
+      "classification": "evidence_gap",
+      "priority": "high",
+      "applicable_project_ids": [
+        "cobalt"
+      ],
+      "summary": "The June travel package contains 2808.00 without the required receipts in the supplied sample.",
+      "explanation": "The invoice export identifies the travel package and amount. The support register explicitly records that receipt attachments are absent.",
+      "implication": "Connect the charge to the required evidence before reaching a conclusion on its allowability.",
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV row 82",
+          "quote": "Travel package TRV-COB-06; receipts pending",
+          "kind": "source"
+        },
+        {
+          "source_id": "S001",
+          "locator": "Line 19",
+          "quote": "Travel reimbursement requires a receipt and project attribution; an absent receipt is an evidence gap, not proof of an invalid cost.",
+          "kind": "source"
+        },
+        {
+          "source_id": "S006",
+          "locator": "Line 10",
+          "quote": "Receipt attachments are not included in this sample pack.",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "Entirely fictional illustrative case.",
+        "Missing support in this pack does not establish that no receipt exists."
+      ],
+      "amount": 2808.0,
+      "amount_cents": 280800,
+      "amount_label": "Charge awaiting source support",
+      "project": "Cobalt",
+      "category": "Expense support",
+      "review_classification": "evidence_gap",
+      "next_action": "Inspect the linked evidence and its stated scope.",
+      "status": "Illustrative",
+      "scope_note": "Sample evidence only; not a finding about MP Materials or a real contractor."
+    },
+    {
+      "id": "DEMO-03",
+      "title": "Offsite engineering sits inside the legacy material label",
+      "classification": "observation",
+      "priority": "medium",
+      "applicable_project_ids": [
+        "alder",
+        "cobalt",
+        "pilot"
+      ],
+      "summary": "201600.00, or 18 percent of selected portfolio value, is an engineering service under a legacy Material label.",
+      "explanation": "The analytical view reclassifies the service using its line description. Recorded portfolio value remains 1120000.00; only its analytical category changes.",
+      "implication": "A service-versus-physical-goods distinction makes the cost mix more useful without changing the ledger total.",
+      "evidence": [
+        {
+          "source_id": "S001",
+          "locator": "Line 17",
+          "quote": "Offsite engineering is a service even when the originating export groups it under Material.",
+          "kind": "source"
+        },
+        {
+          "source_id": "S003",
+          "locator": "CSV row 8",
+          "quote": "Offsite engineering service; legacy category Material",
+          "kind": "source"
+        },
+        {
+          "source_id": "S006",
+          "locator": "Line 13",
+          "quote": "Offsite engineering totals 201600.00 across January to June.",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "Entirely fictional illustrative case.",
+        "This is a category interpretation, not a saving or billing exception.",
+        "Offsite engineer hours are outside the onsite workforce roster."
+      ],
+      "amount": 201600.0,
+      "amount_cents": 20160000,
+      "amount_label": "Service value reclassified",
+      "project": "Alder / Cobalt / Pilot",
+      "category": "Cost composition",
+      "review_classification": "observation",
+      "next_action": "Inspect the linked evidence and its stated scope.",
+      "status": "Illustrative",
+      "scope_note": "Sample evidence only; not a finding about MP Materials or a real contractor."
+    },
+    {
+      "id": "DEMO-04",
+      "title": "Staffing coverage needs an hours-based interpretation",
+      "classification": "observation",
+      "priority": "medium",
+      "applicable_project_ids": [
+        "alder",
+        "cobalt",
+        "pilot"
+      ],
+      "summary": "Three part-time timekeeper roles support 27 other workers; site staff account for 23.81 percent of onsite hours.",
+      "explanation": "The fictional planning range is 20 to 30 percent of recorded onsite hours. The observed share is inside that range. Headcount alone overlooks the part-time coverage basis.",
+      "implication": "Compare staff hours, scope and progress measures before treating a roster ratio as a productivity result.",
+      "evidence": [
+        {
+          "source_id": "S002",
+          "locator": "Line 16",
+          "quote": "The three timekeeper assignments are part-time coverage roles; their headcount does not imply three full-time positions.",
+          "kind": "source"
+        },
+        {
+          "source_id": "S002",
+          "locator": "Line 19",
+          "quote": "The example planning range for site staff is 20 to 30 percent of recorded onsite hours.",
+          "kind": "source"
+        },
+        {
+          "source_id": "S006",
+          "locator": "Line 14",
+          "quote": "The sample records 1400.00 site staff hours within 5879.00 total onsite hours; that is 23.81 percent.",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "Entirely fictional illustrative case.",
+        "The range is a fictional planning assumption, not a contractual penalty threshold.",
+        "No accepted-output or earned-progress data is supplied."
+      ],
+      "amount": 33600.0,
+      "amount_cents": 3360000,
+      "amount_label": "Timekeeper cost in sample",
+      "project": "Alder / Cobalt / Pilot",
+      "category": "Staffing plan and role mix",
+      "review_classification": "observation",
+      "next_action": "Inspect the linked evidence and its stated scope.",
+      "status": "Illustrative",
+      "scope_note": "Sample evidence only; not a finding about MP Materials or a real contractor."
+    },
+    {
+      "id": "DEMO-05",
+      "title": "A repeated invoice copy is excluded once",
+      "classification": "validated",
+      "priority": "low",
+      "applicable_project_ids": [
+        "alder"
+      ],
+      "summary": "The June Alder invoice appears twice in the export; one 140400.00 copy is explicitly excluded from selected totals.",
+      "explanation": "The raw invoice-version total is 1260400.00. Removing the repeated copy yields 1120000.00, equal to selected allocation value in this controlled example.",
+      "implication": "Version selection preserves both source occurrences while preventing an inflated comparison total.",
+      "evidence": [
+        {
+          "source_id": "S006",
+          "locator": "Line 12",
+          "quote": "EX-ALD-2606 appears twice in S004.",
+          "kind": "source"
+        },
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 93–102",
+          "quote": "DEMO-ALD-202606-COPY,EX-ALD-2606,repeated-source-copy,false",
+          "kind": "source"
+        },
+        {
+          "source_id": "S001",
+          "locator": "Line 26",
+          "quote": "A repeated source copy must be retained for traceability and excluded from selected invoice totals.",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "Entirely fictional illustrative case.",
+        "The duplicate is a source occurrence, not evidence that a second payment occurred."
+      ],
+      "amount": 140400.0,
+      "amount_cents": 14040000,
+      "amount_label": "Repeated copy excluded",
+      "project": "Alder",
+      "category": "Invoice version control",
+      "review_classification": "validated",
+      "next_action": "Inspect the linked evidence and its stated scope.",
+      "status": "Illustrative",
+      "scope_note": "Sample evidence only; not a finding about MP Materials or a real contractor."
+    },
+    {
+      "id": "DEMO-06",
+      "title": "Pilot equipment acceptance evidence is absent",
+      "classification": "evidence_gap",
+      "priority": "medium",
+      "applicable_project_ids": [
+        "pilot"
+      ],
+      "summary": "The June equipment package is recorded at 5148.00, but no delivery record or final acceptance certificate is supplied.",
+      "explanation": "The fictional agreement requires delivery support before final acceptance. The package remains in Draft state; no accepted or paid status is inferred.",
+      "implication": "A document-to-milestone link makes the evidence gap visible alongside the charge and its workflow state.",
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV row 90",
+          "quote": "Equipment package EQ-PIL-06; delivery record pending",
+          "kind": "source"
+        },
+        {
+          "source_id": "S001",
+          "locator": "Line 20",
+          "quote": "Equipment delivery requires a delivery record before final acceptance; an invoice is not an acceptance certificate.",
+          "kind": "source"
+        },
+        {
+          "source_id": "S006",
+          "locator": "Line 11",
+          "quote": "Its delivery record and final acceptance certificate are not included.",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "Entirely fictional illustrative case.",
+        "A missing attachment does not establish that equipment was not delivered.",
+        "The sample has no asset commissioning or payment history."
+      ],
+      "amount": 5148.0,
+      "amount_cents": 514800,
+      "amount_label": "Draft equipment package",
+      "project": "Pilot",
+      "category": "Delivery and acceptance",
+      "review_classification": "evidence_gap",
+      "next_action": "Inspect the linked evidence and its stated scope.",
+      "status": "Illustrative",
+      "scope_note": "Sample evidence only; not a finding about MP Materials or a real contractor."
+    },
+    {
+      "id": "DEMO-07",
+      "title": "Holiday hours have an explicit approval in the example",
+      "classification": "validated",
+      "priority": "low",
+      "applicable_project_ids": [
+        "alder",
+        "cobalt",
+        "pilot"
+      ],
+      "summary": "Four fictional technicians record 24 hours on May 25, matching the assumed holiday-work approval.",
+      "explanation": "The supporting approval states 24 hours at 100.00 per hour. Holiday detail totals 2400.00. This explains the calendar flag within the stated scope.",
+      "implication": "A holiday signal becomes useful when the application retrieves the relevant work authorization and rate basis.",
+      "evidence": [
+        {
+          "source_id": "S001",
+          "locator": "Line 29",
+          "quote": "Fictional approval HOL-DEMO-01 authorizes 24 craft technician hours on 2026-05-25 at the normal 100.00 hourly rate.",
+          "kind": "source"
+        },
+        {
+          "source_id": "S006",
+          "locator": "Line 15",
+          "quote": "The fictional owner approved 24.00 craft technician hours for 2026-05-25 at 100.00 per hour, totaling 2400.00.",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "Entirely fictional illustrative case.",
+        "The approval is invented for the demonstration.",
+        "No badge-event log confirms physical attendance and no payment record is present."
+      ],
+      "amount": 2400.0,
+      "amount_cents": 240000,
+      "amount_label": "Illustrative authorized holiday labor",
+      "project": "Alder / Cobalt / Pilot",
+      "category": "Calendar and work authorization",
+      "review_classification": "validated",
+      "next_action": "Inspect the linked evidence and its stated scope.",
+      "status": "Illustrative",
+      "scope_note": "Sample evidence only; not a finding about MP Materials or a real contractor."
+    }
+  ],
+  "invoices": [
+    {
+      "id": "DEMO-ALD-202601",
+      "source_id": "S003",
+      "invoice_number": "EX-ALD-2601",
+      "project": "alder",
+      "project_name": "Alder",
+      "folder_project": "Alder",
+      "amount": 88800.0,
+      "amount_cents": 8880000,
+      "date": "2026-01-31",
+      "due_date": "2026-03-02",
+      "period_end": "2026-01-31",
+      "service_period": "2026-01-01 to 2026-01-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-ALD-001",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 2–11",
+      "row_start": 2,
+      "row_end": 11,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 2–11",
+          "quote": "DEMO-ALD-202601-L01,DEMO-ALD-202601,EX-ALD-2601,original,true,alder,Alder,Example EPC,DEMO-PO-ALD-001,2026-01-31,2026-01-01,2026-01-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,177.6000,100.00,17760.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-COB-202601",
+      "source_id": "S003",
+      "invoice_number": "EX-COB-2601",
+      "project": "cobalt",
+      "project_name": "Cobalt",
+      "folder_project": "Cobalt",
+      "amount": 44400.0,
+      "amount_cents": 4440000,
+      "date": "2026-01-31",
+      "due_date": "2026-03-02",
+      "period_end": "2026-01-31",
+      "service_period": "2026-01-01 to 2026-01-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-COB-002",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 12–21",
+      "row_start": 12,
+      "row_end": 21,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 12–21",
+          "quote": "DEMO-COB-202601-L01,DEMO-COB-202601,EX-COB-2601,original,true,cobalt,Cobalt,Example EPC,DEMO-PO-COB-002,2026-01-31,2026-01-01,2026-01-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,88.8000,100.00,8880.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-PIL-202601",
+      "source_id": "S003",
+      "invoice_number": "EX-PIL-2601",
+      "project": "pilot",
+      "project_name": "Pilot",
+      "folder_project": "Pilot",
+      "amount": 14800.0,
+      "amount_cents": 1480000,
+      "date": "2026-01-31",
+      "due_date": "2026-03-02",
+      "period_end": "2026-01-31",
+      "service_period": "2026-01-01 to 2026-01-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-PIL-003",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 22–31",
+      "row_start": 22,
+      "row_end": 31,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 22–31",
+          "quote": "DEMO-PIL-202601-L01,DEMO-PIL-202601,EX-PIL-2601,original,true,pilot,Pilot,Example EPC,DEMO-PO-PIL-003,2026-01-31,2026-01-01,2026-01-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,29.6000,100.00,2960.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-ALD-202602",
+      "source_id": "S003",
+      "invoice_number": "EX-ALD-2602",
+      "project": "alder",
+      "project_name": "Alder",
+      "folder_project": "Alder",
+      "amount": 97200.0,
+      "amount_cents": 9720000,
+      "date": "2026-02-28",
+      "due_date": "2026-03-30",
+      "period_end": "2026-02-28",
+      "service_period": "2026-02-01 to 2026-02-28",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-ALD-001",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 32–41",
+      "row_start": 32,
+      "row_end": 41,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 32–41",
+          "quote": "DEMO-ALD-202602-L01,DEMO-ALD-202602,EX-ALD-2602,original,true,alder,Alder,Example EPC,DEMO-PO-ALD-001,2026-02-28,2026-02-01,2026-02-28,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,194.4000,100.00,19440.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-COB-202602",
+      "source_id": "S003",
+      "invoice_number": "EX-COB-2602",
+      "project": "cobalt",
+      "project_name": "Cobalt",
+      "folder_project": "Cobalt",
+      "amount": 48600.0,
+      "amount_cents": 4860000,
+      "date": "2026-02-28",
+      "due_date": "2026-03-30",
+      "period_end": "2026-02-28",
+      "service_period": "2026-02-01 to 2026-02-28",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-COB-002",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 42–51",
+      "row_start": 42,
+      "row_end": 51,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 42–51",
+          "quote": "DEMO-COB-202602-L01,DEMO-COB-202602,EX-COB-2602,original,true,cobalt,Cobalt,Example EPC,DEMO-PO-COB-002,2026-02-28,2026-02-01,2026-02-28,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,97.2000,100.00,9720.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-PIL-202602",
+      "source_id": "S003",
+      "invoice_number": "EX-PIL-2602",
+      "project": "pilot",
+      "project_name": "Pilot",
+      "folder_project": "Pilot",
+      "amount": 16200.0,
+      "amount_cents": 1620000,
+      "date": "2026-02-28",
+      "due_date": "2026-03-30",
+      "period_end": "2026-02-28",
+      "service_period": "2026-02-01 to 2026-02-28",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-PIL-003",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 52–61",
+      "row_start": 52,
+      "row_end": 61,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 52–61",
+          "quote": "DEMO-PIL-202602-L01,DEMO-PIL-202602,EX-PIL-2602,original,true,pilot,Pilot,Example EPC,DEMO-PO-PIL-003,2026-02-28,2026-02-01,2026-02-28,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,32.4000,100.00,3240.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-ALD-202603",
+      "source_id": "S003",
+      "invoice_number": "EX-ALD-2603",
+      "project": "alder",
+      "project_name": "Alder",
+      "folder_project": "Alder",
+      "amount": 105600.0,
+      "amount_cents": 10560000,
+      "date": "2026-03-31",
+      "due_date": "2026-04-30",
+      "period_end": "2026-03-31",
+      "service_period": "2026-03-01 to 2026-03-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-ALD-001",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 62–71",
+      "row_start": 62,
+      "row_end": 71,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 62–71",
+          "quote": "DEMO-ALD-202603-L01,DEMO-ALD-202603,EX-ALD-2603,original,true,alder,Alder,Example EPC,DEMO-PO-ALD-001,2026-03-31,2026-03-01,2026-03-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,211.2000,100.00,21120.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-COB-202603",
+      "source_id": "S003",
+      "invoice_number": "EX-COB-2603",
+      "project": "cobalt",
+      "project_name": "Cobalt",
+      "folder_project": "Cobalt",
+      "amount": 52800.0,
+      "amount_cents": 5280000,
+      "date": "2026-03-31",
+      "due_date": "2026-04-30",
+      "period_end": "2026-03-31",
+      "service_period": "2026-03-01 to 2026-03-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-COB-002",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 72–81",
+      "row_start": 72,
+      "row_end": 81,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 72–81",
+          "quote": "DEMO-COB-202603-L01,DEMO-COB-202603,EX-COB-2603,original,true,cobalt,Cobalt,Example EPC,DEMO-PO-COB-002,2026-03-31,2026-03-01,2026-03-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,105.6000,100.00,10560.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-PIL-202603",
+      "source_id": "S003",
+      "invoice_number": "EX-PIL-2603",
+      "project": "pilot",
+      "project_name": "Pilot",
+      "folder_project": "Pilot",
+      "amount": 17600.0,
+      "amount_cents": 1760000,
+      "date": "2026-03-31",
+      "due_date": "2026-04-30",
+      "period_end": "2026-03-31",
+      "service_period": "2026-03-01 to 2026-03-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-PIL-003",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S003_invoice_export_q1.csv",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 82–91",
+      "row_start": 82,
+      "row_end": 91,
+      "evidence": [
+        {
+          "source_id": "S003",
+          "locator": "CSV rows 82–91",
+          "quote": "DEMO-PIL-202603-L01,DEMO-PIL-202603,EX-PIL-2603,original,true,pilot,Pilot,Example EPC,DEMO-PO-PIL-003,2026-03-31,2026-03-01,2026-03-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,35.2000,100.00,3520.00,Accepted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-ALD-202604",
+      "source_id": "S004",
+      "invoice_number": "EX-ALD-2604",
+      "project": "alder",
+      "project_name": "Alder",
+      "folder_project": "Alder",
+      "amount": 115800.0,
+      "amount_cents": 11580000,
+      "date": "2026-04-30",
+      "due_date": "2026-05-30",
+      "period_end": "2026-04-30",
+      "service_period": "2026-04-01 to 2026-04-30",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-ALD-001",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 2–11",
+      "row_start": 2,
+      "row_end": 11,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 2–11",
+          "quote": "DEMO-ALD-202604-L01,DEMO-ALD-202604,EX-ALD-2604,original,true,alder,Alder,Example EPC,DEMO-PO-ALD-001,2026-04-30,2026-04-01,2026-04-30,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,231.6000,100.00,23160.00,Authorized,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-COB-202604",
+      "source_id": "S004",
+      "invoice_number": "EX-COB-2604",
+      "project": "cobalt",
+      "project_name": "Cobalt",
+      "folder_project": "Cobalt",
+      "amount": 57900.0,
+      "amount_cents": 5790000,
+      "date": "2026-04-30",
+      "due_date": "2026-05-30",
+      "period_end": "2026-04-30",
+      "service_period": "2026-04-01 to 2026-04-30",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-COB-002",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 12–21",
+      "row_start": 12,
+      "row_end": 21,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 12–21",
+          "quote": "DEMO-COB-202604-L01,DEMO-COB-202604,EX-COB-2604,original,true,cobalt,Cobalt,Example EPC,DEMO-PO-COB-002,2026-04-30,2026-04-01,2026-04-30,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,115.8000,100.00,11580.00,Authorized,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-PIL-202604",
+      "source_id": "S004",
+      "invoice_number": "EX-PIL-2604",
+      "project": "pilot",
+      "project_name": "Pilot",
+      "folder_project": "Pilot",
+      "amount": 19300.0,
+      "amount_cents": 1930000,
+      "date": "2026-04-30",
+      "due_date": "2026-05-30",
+      "period_end": "2026-04-30",
+      "service_period": "2026-04-01 to 2026-04-30",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-PIL-003",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 22–31",
+      "row_start": 22,
+      "row_end": 31,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 22–31",
+          "quote": "DEMO-PIL-202604-L01,DEMO-PIL-202604,EX-PIL-2604,original,true,pilot,Pilot,Example EPC,DEMO-PO-PIL-003,2026-04-30,2026-04-01,2026-04-30,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,38.6000,100.00,3860.00,Authorized,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-ALD-202605",
+      "source_id": "S004",
+      "invoice_number": "EX-ALD-2605",
+      "project": "alder",
+      "project_name": "Alder",
+      "folder_project": "Alder",
+      "amount": 124200.0,
+      "amount_cents": 12420000,
+      "date": "2026-05-31",
+      "due_date": "2026-06-30",
+      "period_end": "2026-05-31",
+      "service_period": "2026-05-01 to 2026-05-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-ALD-001",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 32–41",
+      "row_start": 32,
+      "row_end": 41,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 32–41",
+          "quote": "DEMO-ALD-202605-L01,DEMO-ALD-202605,EX-ALD-2605,original,true,alder,Alder,Example EPC,DEMO-PO-ALD-001,2026-05-31,2026-05-01,2026-05-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,248.4000,100.00,24840.00,Authorized,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-COB-202605",
+      "source_id": "S004",
+      "invoice_number": "EX-COB-2605",
+      "project": "cobalt",
+      "project_name": "Cobalt",
+      "folder_project": "Cobalt",
+      "amount": 62100.0,
+      "amount_cents": 6210000,
+      "date": "2026-05-31",
+      "due_date": "2026-06-30",
+      "period_end": "2026-05-31",
+      "service_period": "2026-05-01 to 2026-05-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-COB-002",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 42–52",
+      "row_start": 42,
+      "row_end": 52,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 42–52",
+          "quote": "DEMO-COB-202605-L01,DEMO-COB-202605,EX-COB-2605,original,true,cobalt,Cobalt,Example EPC,DEMO-PO-COB-002,2026-05-31,2026-05-01,2026-05-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,124.2000,100.00,12420.00,Submitted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-PIL-202605",
+      "source_id": "S004",
+      "invoice_number": "EX-PIL-2605",
+      "project": "pilot",
+      "project_name": "Pilot",
+      "folder_project": "Pilot",
+      "amount": 20700.0,
+      "amount_cents": 2070000,
+      "date": "2026-05-31",
+      "due_date": "2026-06-30",
+      "period_end": "2026-05-31",
+      "service_period": "2026-05-01 to 2026-05-31",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-PIL-003",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 53–62",
+      "row_start": 53,
+      "row_end": 62,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 53–62",
+          "quote": "DEMO-PIL-202605-L01,DEMO-PIL-202605,EX-PIL-2605,original,true,pilot,Pilot,Example EPC,DEMO-PO-PIL-003,2026-05-31,2026-05-01,2026-05-31,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,41.4000,100.00,4140.00,Submitted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-ALD-202606",
+      "source_id": "S004",
+      "invoice_number": "EX-ALD-2606",
+      "project": "alder",
+      "project_name": "Alder",
+      "folder_project": "Alder",
+      "amount": 140400.0,
+      "amount_cents": 14040000,
+      "date": "2026-06-30",
+      "due_date": "2026-07-30",
+      "period_end": "2026-06-30",
+      "service_period": "2026-06-01 to 2026-06-30",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-ALD-001",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 63–72",
+      "row_start": 63,
+      "row_end": 72,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 63–72",
+          "quote": "DEMO-ALD-202606-L01,DEMO-ALD-202606,EX-ALD-2606,original,true,alder,Alder,Example EPC,DEMO-PO-ALD-001,2026-06-30,2026-06-01,2026-06-30,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,280.8000,100.00,28080.00,Authorized,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-COB-202606",
+      "source_id": "S004",
+      "invoice_number": "EX-COB-2606",
+      "project": "cobalt",
+      "project_name": "Cobalt",
+      "folder_project": "Cobalt",
+      "amount": 70200.0,
+      "amount_cents": 7020000,
+      "date": "2026-06-30",
+      "due_date": "2026-07-30",
+      "period_end": "2026-06-30",
+      "service_period": "2026-06-01 to 2026-06-30",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-COB-002",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 73–82",
+      "row_start": 73,
+      "row_end": 82,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 73–82",
+          "quote": "DEMO-COB-202606-L01,DEMO-COB-202606,EX-COB-2606,original,true,cobalt,Cobalt,Example EPC,DEMO-PO-COB-002,2026-06-30,2026-06-01,2026-06-30,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,140.4000,100.00,14040.00,Submitted,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-PIL-202606",
+      "source_id": "S004",
+      "invoice_number": "EX-PIL-2606",
+      "project": "pilot",
+      "project_name": "Pilot",
+      "folder_project": "Pilot",
+      "amount": 23400.0,
+      "amount_cents": 2340000,
+      "date": "2026-06-30",
+      "due_date": "2026-07-30",
+      "period_end": "2026-06-30",
+      "service_period": "2026-06-01 to 2026-06-30",
+      "version_status": "Selected synthetic record",
+      "selected": true,
+      "version_note": "Fictional invoice represented by CSV line items. No payment is asserted.",
+      "revision": null,
+      "credit": false,
+      "po": "DEMO-PO-PIL-003",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 83–92",
+      "row_start": 83,
+      "row_end": 92,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 83–92",
+          "quote": "DEMO-PIL-202606-L01,DEMO-PIL-202606,EX-PIL-2606,original,true,pilot,Pilot,Example EPC,DEMO-PO-PIL-003,2026-06-30,2026-06-01,2026-06-30,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,46.8000,100.00,4680.00,Draft,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    },
+    {
+      "id": "DEMO-ALD-202606-COPY",
+      "source_id": "S004",
+      "invoice_number": "EX-ALD-2606",
+      "project": "alder",
+      "project_name": "Alder",
+      "folder_project": "Alder",
+      "amount": 140400.0,
+      "amount_cents": 14040000,
+      "date": "2026-06-30",
+      "due_date": "2026-07-30",
+      "period_end": "2026-06-30",
+      "service_period": "2026-06-01 to 2026-06-30",
+      "version_status": "Repeated source copy",
+      "selected": false,
+      "version_note": "Same fictional invoice repeated in the export. Excluded once from selected totals; not evidence of a duplicate payment.",
+      "revision": "repeated-source-copy",
+      "credit": false,
+      "po": "DEMO-PO-ALD-001",
+      "page_count": 0,
+      "format": "CSV",
+      "filename": "S004_invoice_export_q2.csv",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "billing_scope": "Six fictional cost categories",
+      "credit_matches_uploaded_base": null,
+      "crossfoot_difference": 0.0,
+      "locator": "CSV rows 93–102",
+      "row_start": 93,
+      "row_end": 102,
+      "evidence": [
+        {
+          "source_id": "S004",
+          "locator": "CSV rows 93–102",
+          "quote": "DEMO-ALD-202606-L01-COPY,DEMO-ALD-202606-COPY,EX-ALD-2606,repeated-source-copy,false,alder,Alder,Example EPC,DEMO-PO-ALD-001,2026-06-30,2026-06-01,2026-06-30,1,hourly_labor,Recorded hourly craft labor,Labor,Recorded craft technician services,Craft technician,280.8000,100.00,28080.00,Repeated copy excluded,Entirely fictional demonstration",
+          "kind": "source"
+        }
+      ],
+      "limits": [
+        "A CSV export record is not an issued invoice PDF.",
+        "All counterparties and values are fictional."
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "S001",
+      "source_id": "S001",
+      "name": "S001_example_agreement.txt",
+      "title": "Example EPC fictional agreement",
+      "path": "samples/S001_example_agreement.txt",
+      "type": "TXT",
+      "format": "TXT",
+      "document_type": "agreement",
+      "category": "agreement",
+      "project": "portfolio",
+      "project_name": "Fictional sample portfolio",
+      "applicability": "Fictional Alder, Cobalt and Pilot only",
+      "bytes": 2049,
+      "sha256": "bbffcd8853b58f2ded3460ce2347503791ce3e4ad68956abf2bc47dcddea0c98",
+      "page_count": 0,
+      "pages": 0,
+      "sheet_count": 0,
+      "sheets": [],
+      "duplicate_of": null,
+      "review_status": "Generated and validated synthetic source",
+      "low_text_pages": [],
+      "ocr_pages": [],
+      "extraction_note": "UTF-8 text with line-number locators.",
+      "dates": "2026-01-01 through 2026-06-30",
+      "approval_evidence": "Fictional example assumptions only",
+      "csv_rows": 0,
+      "csv_columns": 0
+    },
+    {
+      "id": "S002",
+      "source_id": "S002",
+      "name": "S002_staffing_plan.txt",
+      "title": "Fictional staffing and reporting plan",
+      "path": "samples/S002_staffing_plan.txt",
+      "type": "TXT",
+      "format": "TXT",
+      "document_type": "staffing_plan",
+      "category": "reference",
+      "project": "portfolio",
+      "project_name": "Fictional sample portfolio",
+      "applicability": "Fictional Alder, Cobalt and Pilot only",
+      "bytes": 1687,
+      "sha256": "69098bde943a930090624676978aa307255e3e5511376a3da015fbc98bfe4485",
+      "page_count": 0,
+      "pages": 0,
+      "sheet_count": 0,
+      "sheets": [],
+      "duplicate_of": null,
+      "review_status": "Generated and validated synthetic source",
+      "low_text_pages": [],
+      "ocr_pages": [],
+      "extraction_note": "UTF-8 text with line-number locators.",
+      "dates": "2026-01-01 through 2026-06-30",
+      "approval_evidence": "Fictional example assumptions only",
+      "csv_rows": 0,
+      "csv_columns": 0
+    },
+    {
+      "id": "S003",
+      "source_id": "S003",
+      "name": "S003_invoice_export_q1.csv",
+      "title": "Example EPC invoice line export — January to March",
+      "path": "samples/S003_invoice_export_q1.csv",
+      "type": "CSV",
+      "format": "CSV",
+      "document_type": "invoice_export",
+      "category": "invoice",
+      "project": "portfolio",
+      "project_name": "Fictional sample portfolio",
+      "applicability": "Fictional Alder, Cobalt and Pilot only",
+      "bytes": 25904,
+      "sha256": "8f7734ea7a258f9bd9e62feb14f78c1fd381240097596e59a5962ece09017b88",
+      "page_count": 0,
+      "pages": 0,
+      "sheet_count": 0,
+      "sheets": [],
+      "duplicate_of": null,
+      "review_status": "Generated and validated synthetic source",
+      "low_text_pages": [],
+      "ocr_pages": [],
+      "extraction_note": "UTF-8 text; no scan or OCR. CSV row numbers include the header.",
+      "dates": "2026-01-01 through 2026-06-30",
+      "approval_evidence": "Fictional example assumptions only",
+      "csv_rows": 90,
+      "csv_columns": 23
+    },
+    {
+      "id": "S004",
+      "source_id": "S004",
+      "name": "S004_invoice_export_q2.csv",
+      "title": "Example EPC invoice line export — April to June",
+      "path": "samples/S004_invoice_export_q2.csv",
+      "type": "CSV",
+      "format": "CSV",
+      "document_type": "invoice_export",
+      "category": "invoice",
+      "project": "portfolio",
+      "project_name": "Fictional sample portfolio",
+      "applicability": "Fictional Alder, Cobalt and Pilot only",
+      "bytes": 29613,
+      "sha256": "34e56b061f0e97d8a6f024818035de5ce519c79b61b9f1e059b9842a918cbe90",
+      "page_count": 0,
+      "pages": 0,
+      "sheet_count": 0,
+      "sheets": [],
+      "duplicate_of": null,
+      "review_status": "Generated and validated synthetic source",
+      "low_text_pages": [],
+      "ocr_pages": [],
+      "extraction_note": "UTF-8 text; no scan or OCR. CSV row numbers include the header.",
+      "dates": "2026-01-01 through 2026-06-30",
+      "approval_evidence": "Fictional example assumptions only",
+      "csv_rows": 101,
+      "csv_columns": 23
+    },
+    {
+      "id": "S005",
+      "source_id": "S005",
+      "name": "S005_rate_schedule.csv",
+      "title": "Example EPC fictional rate schedule",
+      "path": "samples/S005_rate_schedule.csv",
+      "type": "CSV",
+      "format": "CSV",
+      "document_type": "rate_schedule",
+      "category": "reference",
+      "project": "portfolio",
+      "project_name": "Fictional sample portfolio",
+      "applicability": "Fictional Alder, Cobalt and Pilot only",
+      "bytes": 1287,
+      "sha256": "8f64f63bb78d1c491016ba59197dc988c6699be4c25dafce4db979d29495cf3a",
+      "page_count": 0,
+      "pages": 0,
+      "sheet_count": 0,
+      "sheets": [],
+      "duplicate_of": null,
+      "review_status": "Generated and validated synthetic source",
+      "low_text_pages": [],
+      "ocr_pages": [],
+      "extraction_note": "UTF-8 text; no scan or OCR. CSV row numbers include the header.",
+      "dates": "2026-01-01 through 2026-06-30",
+      "approval_evidence": "Fictional example assumptions only",
+      "csv_rows": 8,
+      "csv_columns": 8
+    },
+    {
+      "id": "S006",
+      "source_id": "S006",
+      "name": "S006_support_notes.txt",
+      "title": "Fictional support register and workforce detail",
+      "path": "samples/S006_support_notes.txt",
+      "type": "TXT",
+      "format": "TXT",
+      "document_type": "support_register",
+      "category": "supporting",
+      "project": "portfolio",
+      "project_name": "Fictional sample portfolio",
+      "applicability": "Fictional Alder, Cobalt and Pilot only",
+      "bytes": 7197,
+      "sha256": "d0ae132ea1a5107e9e4665100dcf50517fda68a19c72393c52625815d742a2c7",
+      "page_count": 0,
+      "pages": 0,
+      "sheet_count": 0,
+      "sheets": [],
+      "duplicate_of": null,
+      "review_status": "Generated and validated synthetic source",
+      "low_text_pages": [],
+      "ocr_pages": [],
+      "extraction_note": "UTF-8 text with line-number locators.",
+      "dates": "2026-01-01 through 2026-06-30",
+      "approval_evidence": "Fictional example assumptions only",
+      "csv_rows": 0,
+      "csv_columns": 0
+    }
+  ],
+  "project_mapping": [
+    {
+      "po": "DEMO-PO-ALD-001",
+      "project": "alder",
+      "project_name": "Alder",
+      "status": "Explicit fictional mapping",
+      "basis": "The synthetic agreement names this project and purchase order.",
+      "evidence": [
+        {
+          "source_id": "S001",
+          "locator": "Line 9",
+          "quote": "Alder uses purchase order DEMO-PO-ALD-001.",
+          "kind": "source"
+        }
+      ]
+    },
+    {
+      "po": "DEMO-PO-COB-002",
+      "project": "cobalt",
+      "project_name": "Cobalt",
+      "status": "Explicit fictional mapping",
+      "basis": "The synthetic agreement names this project and purchase order.",
+      "evidence": [
+        {
+          "source_id": "S001",
+          "locator": "Line 10",
+          "quote": "Cobalt uses purchase order DEMO-PO-COB-002.",
+          "kind": "source"
+        }
+      ]
+    },
+    {
+      "po": "DEMO-PO-PIL-003",
+      "project": "pilot",
+      "project_name": "Pilot",
+      "status": "Explicit fictional mapping",
+      "basis": "The synthetic agreement names this project and purchase order.",
+      "evidence": [
+        {
+          "source_id": "S001",
+          "locator": "Line 11",
+          "quote": "Pilot uses purchase order DEMO-PO-PIL-003.",
+          "kind": "source"
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "monetary_units": "USD. Values and identifiers are fictional.",
+    "money_arithmetic": "All reconciliations use integer cents; display values are dollar numbers.",
+    "gross_allocations": "Selected synthetic invoice lines across every supplied workflow state. Equal to selected invoice totals by construction, not cash paid.",
+    "authorized": "Synthetic Accepted plus Authorized line values. Authorization does not establish a payment.",
+    "accepted_other": "Zero in this fixture: every Accepted row is also included in authorized value.",
+    "invoice_selected": "Sum of 18 selected fictional invoice versions represented by two CSV exports.",
+    "invoice_versions_excluded": "One repeated June Alder source copy. Excluded from selected totals without asserting duplicate payment.",
+    "credits": "No credit notes are supplied in this synthetic example.",
+    "monthly": "Six complete invoice service months, January to June 2026. These are not payment dates.",
+    "monthly_labor": "Onsite craft plus site staff. The legacy schema key greenville holds fictional offsite engineering, not a real location in this demo.",
+    "analytical_categories": "Six mutually exclusive categories derived from selected fictional invoice line descriptions.",
+    "hours": "5879 recorded onsite craft and site staff hours over six months. Offsite service hours are excluded.",
+    "billable_hours": "Same scope as recorded onsite hours in this fixture.",
+    "people": "30 distinct fictional roster IDs across three projects. Not full-time equivalents or physical attendance.",
+    "workforce": "Six-month role totals plus twelve Q2 weekly buckets. The weekly subset total is not the full-period financial total.",
+    "timekeepers": "Three fictional part-time coverage roles. Workers per timekeeper excludes timekeepers from the numerator.",
+    "outliers": "No complete individual-day time ledger exists. An empty outlier list means not evaluated.",
+    "project_mapping": "Explicit project-to-PO mapping stated in the fictional agreement.",
+    "findings": "Seven source-checked illustrative cases. Associated amounts have different meanings and must not be added into savings.",
+    "coverage": "Six physical source files: three TXT and three CSV. 181 selected invoice-line records plus 10 repeated-copy rows and eight rate-schedule rows."
+  },
+  "limitations": [
+    "Every operational value, person, supplier, project, approval and finding in this fixture is fictional.",
+    "Public company context is a separate, cited dataset. Fictional project facts do not describe the public company's sites.",
+    "Six source files contain 18 selected invoice records and one repeated copy; they are not 19 separate invoice documents.",
+    "Workflow authorization is not payment. No paid amount, recoverable saving or financial loss is established.",
+    "Weekly workforce data covers Q2 only and contains aggregate role coverage, not raw attendance.",
+    "No accepted output, earned progress, full individual time ledger or raw badge events are supplied.",
+    "Missing evidence is a pack-coverage issue, not proof that an event or document does not exist.",
+    "The agreement and approvals are fabricated demonstration documents, not real legal instruments."
+  ],
+  "validation": {
+    "status": "passed",
+    "gross_source_decimal_usd": "1120000.00",
+    "gross_cents": 112000000,
+    "category_cents": 112000000,
+    "monthly_cents": 112000000,
+    "project_cents": 112000000,
+    "state_cents": 112000000,
+    "source_rows_excluded_as_blank": [],
+    "subcent_source_rows": [],
+    "invoice_file_count": 2,
+    "retained_invoice_files": 2,
+    "invoice_count": 18,
+    "invoice_version_count": 19,
+    "document_count": 6,
+    "finding_count": 7,
+    "daily_outliers": 0,
+    "source_manifest_sha256": "44af88521186ce6b2115294c07a51ce07b026c58fb0ae4741c62231ee948468d"
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S001",
+    "relative_path": "S001_example_agreement.txt",
+    "kind": "agreement",
+    "project": "portfolio",
+    "filename": "S001_example_agreement.txt"
+  },
+  {
+    "id": "S002",
+    "relative_path": "S002_staffing_plan.txt",
+    "kind": "reference",
+    "project": "portfolio",
+    "filename": "S002_staffing_plan.txt"
+  },
+  {
+    "id": "S003",
+    "relative_path": "S003_invoice_export_q1.csv",
+    "kind": "invoice",
+    "project": "portfolio",
+    "filename": "S003_invoice_export_q1.csv"
+  },
+  {
+    "id": "S004",
+    "relative_path": "S004_invoice_export_q2.csv",
+    "kind": "invoice",
+    "project": "portfolio",
+    "filename": "S004_invoice_export_q2.csv"
+  },
+  {
+    "id": "S005",
+    "relative_path": "S005_rate_schedule.csv",
+    "kind": "reference",
+    "project": "portfolio",
+    "filename": "S005_rate_schedule.csv"
+  },
+  {
+    "id": "S006",
+    "relative_path": "S006_support_notes.txt",
+    "kind": "supporting",
+    "project": "portfolio",
+    "filename": "S006_support_notes.txt"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "name": "mp-capital-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-led capital project analytics",
+  "scripts": { "test": "node --test tests/*.mjs" }
+}

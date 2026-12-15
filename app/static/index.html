@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf4fb">
+  <meta name="description" content="MP Materials Capital Intelligence. An evidence-led view of project costs, workforce, commitments and source documents.">
+  <title>Capital Intelligence · MP Materials</title>
+  <link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to analysis</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="MP Materials Capital Intelligence home">
+        <img src="/static/assets/mp-logo.svg" alt="MP Materials" width="159" height="48">
+      </a>
+      <div class="workspace-label"><span class="workspace-mark">C</span><div><strong>Capital intelligence</strong><span>PROJECT ANALYTICS</span></div></div>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-rule"></div>
+      <div class="nav-caption">RESEARCH</div>
+      <nav id="research-navigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="coverage-mini" id="sidebar-coverage"><span class="status-dot"></span><span>Connecting to evidence</span></div>
+        <button class="sidebar-help" id="methodology-button"><span class="help-mark">i</span>Methodology & coverage</button>
+        <div class="workspace-user"><span class="avatar">MP</span><div><strong>Executive workspace</strong><small>Capital Intelligence · v0</small></div><span class="user-menu-dot">···</span></div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="mobile-menu" aria-label="Toggle navigation"></button><span class="breadcrumb">Intelligence</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-view">Overview</strong></div>
+        <div class="topbar-right"><button class="search-trigger" id="global-search"><span id="search-icon"></span><span>Search evidence</span><kbd>⌘ K</kbd></button><span id="dataset-badge" class="dataset-badge">Loading</span></div>
+      </header>
+      <main id="main" tabindex="-1"><div class="initial-loading"><span class="loader"></span><h2>Building the intelligence picture</h2><p>Connecting costs, people, documents and public context.</p></div></main>
+      <footer class="app-footer"><span>MP MATERIALS <span class="footer-divider">/</span> CAPITAL INTELLIGENCE</span><span id="footer-context">Evidence before conclusions.</span></footer>
+    </div>
+  </div>
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="detail-drawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden></aside>
+  <div id="modal-backdrop" class="modal-backdrop" hidden></div>
+  <section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden></section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

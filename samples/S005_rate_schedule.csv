@@ -1,0 +1,9 @@
+role,effective_from,effective_to,straight_time_rate,overtime_rate,status,projects,note
+Craft technician,2026-01-01,2026-06-30,100.00,150.00,Approved for synthetic example,Alder | Cobalt | Pilot,Fictional rates; not an MP Materials agreement
+Foreman,2026-01-01,2026-06-30,120.00,180.00,Approved for synthetic example,Alder | Cobalt | Pilot,Fictional rates; not an MP Materials agreement
+Apprentice,2026-01-01,2026-06-30,80.00,120.00,Approved for synthetic example,Alder | Cobalt | Pilot,Fictional rates; not an MP Materials agreement
+Timekeeper,2026-01-01,2026-06-30,60.00,90.00,Approved for synthetic example,Alder | Cobalt | Pilot,Fictional rates; not an MP Materials agreement
+Site coordinator,2026-01-01,2026-06-30,100.00,150.00,Approved for synthetic example,Alder | Cobalt | Pilot,Fictional rates; not an MP Materials agreement
+Document controller,2026-01-01,2026-06-30,80.00,120.00,Approved for synthetic example,Alder | Cobalt | Pilot,Fictional rates; not an MP Materials agreement
+Offsite engineer,2026-01-01,2026-06-30,120.00,180.00,Approved for synthetic example,Alder | Cobalt | Pilot,Fictional rates; not an MP Materials agreement
+Foreman,2026-08-01,2026-12-31,132.00,198.00,Draft proposal only,Alder | Cobalt | Pilot,Not effective or approved for the January to June sample

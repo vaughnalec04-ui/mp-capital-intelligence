@@ -1,0 +1,15 @@
+# Allowlist the public application. Runtime data and credentials never enter
+# the Docker build context through a broad COPY.
+*
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!app/
+!app/**
+!samples/
+!samples/**
+!scripts/
+!scripts/**
+**/__pycache__/
+**/*.pyc
+**/*.sqlite*

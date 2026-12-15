@@ -1,0 +1,35 @@
+SYNTHETIC DEMONSTRATION — NOT AN MP MATERIALS CONTRACT
+Example EPC / Example Owner
+Fictional agreement EX-AGREEMENT-2026-01
+Document date: 2026-01-01
+Effective period: 2026-01-01 through 2026-06-30
+Status: Assumed approved only within this fictional demonstration.
+
+1. Project and purchase order scope
+Alder uses purchase order DEMO-PO-ALD-001.
+Cobalt uses purchase order DEMO-PO-COB-002.
+Pilot uses purchase order DEMO-PO-PIL-003.
+All names, identifiers, people, values, approvals and events in these six sample files are fictional.
+
+2. Billing basis
+Hourly craft and site staff charges use the approved, effective-dated role schedule in S005.
+An invoice rate that differs from the effective schedule requires a recorded amendment or a documented explanation.
+Offsite engineering is a service even when the originating export groups it under Material.
+Materials, equipment, subcontract services and travel are separate invoice categories.
+Travel reimbursement requires a receipt and project attribution; an absent receipt is an evidence gap, not proof of an invalid cost.
+Equipment delivery requires a delivery record before final acceptance; an invoice is not an acceptance certificate.
+
+3. Workflow meaning
+Accepted and Authorized records are included in authorized value for this example.
+Submitted and Draft records remain outside authorized value.
+No workflow label in these files establishes a cash payment.
+A repeated source copy must be retained for traceability and excluded from selected invoice totals.
+
+4. Calendar work
+Fictional approval HOL-DEMO-01 authorizes 24 craft technician hours on 2026-05-25 at the normal 100.00 hourly rate.
+Holiday work can be authorized; the date alone is not an overbilling conclusion.
+
+5. Analytical limits
+The staffing plan is a coverage assumption, not a guaranteed utilization or production standard.
+Accepted quantities, earned progress, individual attendance and payment evidence are outside this synthetic pack.
+No proposed future rate may replace an approved rate for an earlier service period.

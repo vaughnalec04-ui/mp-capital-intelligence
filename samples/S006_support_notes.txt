@@ -1,0 +1,91 @@
+SYNTHETIC DEMONSTRATION — FICTIONAL SUPPORT REGISTER
+As of: 2026-07-02. All source statements below are invented examples.
+This pack contains six source files: three TXT files and three CSV files.
+There are 18 selected fictional invoices, represented by 181 selected line items, plus one repeated invoice copy containing 10 lines.
+Selected invoice and allocation total: 1120000.00 USD. Raw invoice-version total: 1260400.00 USD.
+The invoice CSVs are line exports, not scanned or issued invoice PDFs.
+
+Exception and support notes
+RATE-COB-05: Cobalt invoice EX-COB-2605 includes 20.00 foreman hours at 126.00, totaling 2520.00. The approved sample rate is 120.00. No amendment is included. The rate difference is 120.00; payment and recoverability are not established.
+TRV-COB-06: Cobalt invoice EX-COB-2606 includes 2808.00 of travel expenses. Receipt attachments are not included in this sample pack.
+EQ-PIL-06: Pilot invoice EX-PIL-2606 includes 5148.00 for an equipment package. Its delivery record and final acceptance certificate are not included.
+COPY-ALD-06: EX-ALD-2606 appears twice in S004. The second occurrence is a repeated business invoice copy for 140400.00, explicitly marked selected=false. Exclude that occurrence from selected totals; no second payment is asserted.
+CATEGORY-01: Offsite engineering totals 201600.00 across January to June. It appears under the legacy Material label but is analytically classified as engineering services.
+STAFF-01: The sample records 1400.00 site staff hours within 5879.00 total onsite hours; that is 23.81 percent. The coverage roster includes 3 part-time timekeepers and 27 other workers. No earned-output quantities are provided.
+HOL-DEMO-01: The fictional owner approved 24.00 craft technician hours for 2026-05-25 at 100.00 per hour, totaling 2400.00. This approval is assumed within the example; no badge-event log or payment record is supplied.
+
+Financial scope and controls
+Month totals, USD: 2026-01=148000.00; 2026-02=162000.00; 2026-03=176000.00; 2026-04=193000.00; 2026-05=207000.00; 2026-06=234000.00.
+Project totals, USD: Alder=672000.00; Cobalt=336000.00; Pilot=112000.00.
+Category totals, USD: craft=448000.00; site staff=112000.00; offsite engineering=201600.00; materials/equipment=246400.00; subcontract labor=67200.00; travel/expenses=44800.00.
+Workforce role totals cover onsite craft and site staff only. Offsite engineering service hours are excluded from the identified onsite workforce.
+Weekly rows cover twelve supplied reporting buckets from 2026-04-06 through 2026-06-28, not the entire six-month invoice period. April 27 ends April 30 and is a partial bucket. No onsite hours are assigned outside the four supplied buckets in each Q2 month.
+Weekly Q2 onsite cost is 317000.00; six-month onsite cost is 560000.00. The weekly series is a subset, not an alternate total for the portfolio.
+Worker headcounts are the fictional coverage roster for each bucket, not full-time equivalents or badge-confirmed attendance.
+
+Onsite role totals (six months)
+project,role,hours,cost,distinct_people
+Alder,Craft technician,1344.0000,134400.00,4
+Alder,Foreman,672.0000,80640.00,1
+Alder,Apprentice,672.0000,53760.00,2
+Alder,Site coordinator,336.0000,33600.00,1
+Alder,Timekeeper,336.0000,20160.00,1
+Alder,Document controller,168.0000,13440.00,1
+Cobalt,Craft technician,672.0000,67200.00,4
+Cobalt,Foreman,335.0000,40320.00,1
+Cobalt,Apprentice,336.0000,26880.00,2
+Cobalt,Site coordinator,168.0000,16800.00,1
+Cobalt,Timekeeper,168.0000,10080.00,1
+Cobalt,Document controller,84.0000,6720.00,1
+Pilot,Craft technician,224.0000,22400.00,4
+Pilot,Foreman,112.0000,13440.00,1
+Pilot,Apprentice,112.0000,8960.00,2
+Pilot,Site coordinator,56.0000,5600.00,1
+Pilot,Timekeeper,56.0000,3360.00,1
+Pilot,Document controller,28.0000,2240.00,1
+
+Weekly onsite reporting buckets
+project,week,hours,people,timekeepers,timekeeper_hours,timekeeper_cost,craft_hours,staff_hours,workers_per_timekeeper,cost,partial_week
+Alder,2026-04-06,151.9875,10,1,14.4750,868.50,115.8000,36.1875,9.0,14475.00,false
+Alder,2026-04-13,151.9875,10,1,14.4750,868.50,115.8000,36.1875,9.0,14475.00,false
+Alder,2026-04-20,151.9875,10,1,14.4750,868.50,115.8000,36.1875,9.0,14475.00,false
+Alder,2026-04-27,151.9875,10,1,14.4750,868.50,115.8000,36.1875,9.0,14475.00,true
+Alder,2026-05-04,163.0125,10,1,15.5250,931.50,124.2000,38.8125,9.0,15525.00,false
+Alder,2026-05-11,163.0125,10,1,15.5250,931.50,124.2000,38.8125,9.0,15525.00,false
+Alder,2026-05-18,163.0125,10,1,15.5250,931.50,124.2000,38.8125,9.0,15525.00,false
+Alder,2026-05-25,163.0125,10,1,15.5250,931.50,124.2000,38.8125,9.0,15525.00,false
+Alder,2026-06-01,184.2750,10,1,17.5500,1053.00,140.4000,43.8750,9.0,17550.00,false
+Alder,2026-06-08,184.2750,10,1,17.5500,1053.00,140.4000,43.8750,9.0,17550.00,false
+Alder,2026-06-15,184.2750,10,1,17.5500,1053.00,140.4000,43.8750,9.0,17550.00,false
+Alder,2026-06-22,184.2750,10,1,17.5500,1053.00,140.4000,43.8750,9.0,17550.00,false
+Cobalt,2026-04-06,75.9938,10,1,7.2375,434.25,57.9000,18.0938,9.0,7237.50,false
+Cobalt,2026-04-13,75.9938,10,1,7.2375,434.25,57.9000,18.0938,9.0,7237.50,false
+Cobalt,2026-04-20,75.9938,10,1,7.2375,434.25,57.9000,18.0938,9.0,7237.50,false
+Cobalt,2026-04-27,75.9938,10,1,7.2375,434.25,57.9000,18.0938,9.0,7237.50,true
+Cobalt,2026-05-04,81.5062,10,1,7.7625,465.75,62.1000,19.4062,9.0,7762.50,false
+Cobalt,2026-05-11,81.5062,10,1,7.7625,465.75,62.1000,19.4062,9.0,7762.50,false
+Cobalt,2026-05-18,80.5062,10,1,7.7625,465.75,61.1000,19.4062,9.0,7762.50,false
+Cobalt,2026-05-25,81.5062,10,1,7.7625,465.75,62.1000,19.4062,9.0,7762.50,false
+Cobalt,2026-06-01,92.1375,10,1,8.7750,526.50,70.2000,21.9375,9.0,8775.00,false
+Cobalt,2026-06-08,92.1375,10,1,8.7750,526.50,70.2000,21.9375,9.0,8775.00,false
+Cobalt,2026-06-15,92.1375,10,1,8.7750,526.50,70.2000,21.9375,9.0,8775.00,false
+Cobalt,2026-06-22,92.1375,10,1,8.7750,526.50,70.2000,21.9375,9.0,8775.00,false
+Pilot,2026-04-06,25.3312,10,1,2.4125,144.75,19.3000,6.0312,9.0,2412.50,false
+Pilot,2026-04-13,25.3312,10,1,2.4125,144.75,19.3000,6.0312,9.0,2412.50,false
+Pilot,2026-04-20,25.3312,10,1,2.4125,144.75,19.3000,6.0312,9.0,2412.50,false
+Pilot,2026-04-27,25.3312,10,1,2.4125,144.75,19.3000,6.0312,9.0,2412.50,true
+Pilot,2026-05-04,27.1688,10,1,2.5875,155.25,20.7000,6.4688,9.0,2587.50,false
+Pilot,2026-05-11,27.1688,10,1,2.5875,155.25,20.7000,6.4688,9.0,2587.50,false
+Pilot,2026-05-18,27.1688,10,1,2.5875,155.25,20.7000,6.4688,9.0,2587.50,false
+Pilot,2026-05-25,27.1688,10,1,2.5875,155.25,20.7000,6.4688,9.0,2587.50,false
+Pilot,2026-06-01,30.7125,10,1,2.9250,175.50,23.4000,7.3125,9.0,2925.00,false
+Pilot,2026-06-08,30.7125,10,1,2.9250,175.50,23.4000,7.3125,9.0,2925.00,false
+Pilot,2026-06-15,30.7125,10,1,2.9250,175.50,23.4000,7.3125,9.0,2925.00,false
+Pilot,2026-06-22,30.7125,10,1,2.9250,175.50,23.4000,7.3125,9.0,2925.00,false
+
+Holiday detail — subset of the May 25 weekly records
+person,project,date,role,hours,cost,approval
+ALD-TECH-01,alder,2026-05-25,Craft technician,6.00,600.00,HOL-DEMO-01
+ALD-TECH-02,alder,2026-05-25,Craft technician,6.00,600.00,HOL-DEMO-01
+COB-TECH-01,cobalt,2026-05-25,Craft technician,6.00,600.00,HOL-DEMO-01
+PIL-TECH-01,pilot,2026-05-25,Craft technician,6.00,600.00,HOL-DEMO-01

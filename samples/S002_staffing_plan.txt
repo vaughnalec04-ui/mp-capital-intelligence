@@ -1,0 +1,27 @@
+SYNTHETIC DEMONSTRATION — FICTIONAL STAFFING PLAN
+Plan date: 2026-01-01
+Projects: Alder, Cobalt, Pilot
+Reporting horizon: 2026-01-01 through 2026-06-30
+The role roster is a fictional set of people identified in the sample, not full-time equivalent staffing.
+
+Per-project coverage roster
+Craft technician: 4 distinct fictional people
+Foreman: 1 distinct fictional person
+Apprentice: 2 distinct fictional people
+Timekeeper: 1 distinct fictional person
+Site coordinator: 1 distinct fictional person
+Document controller: 1 distinct fictional person
+Each project has 10 distinct people: 7 craft roles and 3 staff roles.
+Across the three projects there are 30 distinct people, including 3 timekeepers and 27 other workers.
+The three timekeeper assignments are part-time coverage roles; their headcount does not imply three full-time positions.
+
+Planning assumptions
+The example planning range for site staff is 20 to 30 percent of recorded onsite hours.
+A different staff mix prompts a scope discussion; it does not by itself prove poor productivity or an unsupported charge.
+The example has no contractual staffing-ratio penalty and no universal workers-per-timekeeper requirement.
+No progress quantities or accepted production outputs are supplied in this pack.
+
+Fictional worker identifiers
+Alder: ALD-TECH-01, ALD-TECH-02, ALD-TECH-03, ALD-TECH-04, ALD-FOR-01, ALD-APP-01, ALD-APP-02, ALD-TK-01, ALD-COORD-01, ALD-DOC-01.
+Cobalt: COB-TECH-01, COB-TECH-02, COB-TECH-03, COB-TECH-04, COB-FOR-01, COB-APP-01, COB-APP-02, COB-TK-01, COB-COORD-01, COB-DOC-01.
+Pilot: PIL-TECH-01, PIL-TECH-02, PIL-TECH-03, PIL-TECH-04, PIL-FOR-01, PIL-APP-01, PIL-APP-02, PIL-TK-01, PIL-COORD-01, PIL-DOC-01.

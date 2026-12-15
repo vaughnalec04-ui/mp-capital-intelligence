@@ -68,11 +68,16 @@ export function serializeCSV(headers,rows){const cell=v=>{if(typeof v==='number'
 export function downloadCSV(filename,headers,rows){const blob=new Blob([serializeCSV(headers,rows)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 export function sourceLocation(locator='',format=''){
  const params=new URLSearchParams();
+ locator=String(locator);
+ if(/^(?:Paragraph\s+\d+|Table\s+\d+\s*·\s*row\s+\d+)/i.test(locator)){
+  params.set('locator',locator);return params;
+ }
  const spreadsheet=/xlsx|csv/i.test(format);
- const page=spreadsheet?null:String(locator).match(/(?:^|[\s,;])(?:pp?\.?\s*|pages?\s+)(\d+)/i);
- const row=String(locator).match(/\brows?\s*(\d+)/i)||String(locator).match(/!\$?[A-Z]+\$?(\d+)/);
+ const page=spreadsheet?null:locator.match(/(?:^|[\s,;])(?:pp?\.?\s*|pages?\s+)(\d+)/i);
+ const row=locator.match(/\b(?:rows?|lines?)\s*(\d+)/i)||locator.match(/!\$?[A-Z]+\$?(\d+)/);
  if(page)params.set('page',page[1]);
  if(row)params.set('row',row[1]);
- if(String(locator).includes('!'))params.set('sheet',String(locator).split('!')[0].replace(/^'|'$/g,''));
+ if(locator.includes('!'))params.set('sheet',locator.split('!')[0].replace(/^'|'$/g,''));
+ else{const sheet=locator.match(/^(.+?)\s*·\s*rows?\s+\d+/i);if(sheet&&!/^(?:CSV|Text|Page)\b/i.test(sheet[1]))params.set('sheet',sheet[1].trim())}
  return params;
 }

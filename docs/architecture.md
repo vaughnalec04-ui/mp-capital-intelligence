@@ -43,6 +43,10 @@ Uploaded originals are stored in the runtime directory. The importer can instead
 
 Exact byte duplicates share an indexed document while retaining their source aliases. This is content deduplication; it does not decide whether two invoices represent the same economic obligation. Search uses local full-text retrieval, including direct source-ID lookup. It is not semantic retrieval or a generative model.
 
+An uploaded file can retain multiple project-and-role associations. Filters match both values within one association. Reviewed classifications remain authoritative; uploading another copy cannot override an unresolved reviewed mapping. A canonical re-import can refresh its extraction when OCR or the extraction version changes while preserving source IDs and richer evidence against an older duplicate copy.
+
+Findings distinguish source excerpts, source cells, derived calculations and review interpretations. An applicable portfolio finding retains its original amount under a project filter, with that scope stated next to the amount. Workforce counts use recorded labor IDs; they are not a resolved employee headcount.
+
 Original downloads are resolved through registered source roots and checked against the recorded hash. If an original moves or changes, the API reports that condition instead of silently serving unrelated evidence. PDF previews open the original; other formats provide extracted text and original-file download.
 
 ## API surface
@@ -53,7 +57,7 @@ Original downloads are resolved through registered source roots and checked agai
 | `GET /api/snapshot` | Reviewed snapshot or synthetic fixture, with dataset and recalculation notices. |
 | `GET /api/public-context` | Curated public facts and their sources. |
 | `GET /api/documents` | Searchable document catalog with type, project and pagination parameters. |
-| `GET /api/documents/{id}` | Extracted sections, optionally filtered by page, sheet or row. |
+| `GET /api/documents/{id}` | Extracted sections, optionally filtered by page, sheet, row or an exact text/DOCX locator. |
 | `GET /api/documents/{id}/download` | Exact registered original. |
 | `GET /api/documents/{id}/preview` | Inline original PDF. |
 | `GET /api/search` | Ranked matching evidence passages. |
@@ -66,5 +70,7 @@ Original downloads are resolved through registered source roots and checked agai
 This V0 runs as one Python process on a user's computer. Upload work runs in-process and is serialized by the document store. Jobs persist their status; a restart marks unfinished work as interrupted. A large shared deployment would need a separate worker system, authentication, authorization, tenant boundaries and operational monitoring.
 
 Same-origin checks and archive validation protect specific local operations. They are not a replacement for user authentication. The launcher therefore uses loopback, and the documented Docker command also binds to loopback on the host.
+
+Requests must use a loopback Host name; an arbitrary hostname cannot address the local pilot. Invalid installed snapshots produce an explicit unavailable state, rather than quietly showing fictional data. Missing public context produces an empty state.
 
 There are no writebacks to SAP, approval actions, outbound messages or connected AI services. A later integration can supply a separately validated snapshot or new source files while keeping the existing analytical and evidence contracts explicit.

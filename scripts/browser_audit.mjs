@@ -129,7 +129,7 @@ try{
   await page.locator('#upload-role').selectOption('reference');await page.locator('#upload-project').selectOption('alder');
   await page.locator('#start-upload').click();await page.locator('#upload-complete').waitFor({timeout:30000});
   await page.locator('#upload-complete').click();await page.locator('#document-search').fill('CEO-audit-synthetic');
-  assert.match(await page.locator('#document-table').innerText(),/CEO-audit-synthetic-reference/);
+  await page.locator('#document-table .doc-button').filter({hasText:'CEO-audit-synthetic-reference'}).first().waitFor({timeout:10000});
   await page.reload();await page.locator('#document-table .data-table').waitFor();
   await show(page,'search');await page.getByLabel('Search the evidence collection').fill('copperplatypus');
   await page.locator('#evidence-search-form button').click();await page.locator('.evidence-result').first().waitFor();
@@ -157,6 +157,7 @@ try{
  const contrastIssues=readability.flatMap(v=>v.elements.filter(e=>e.contrast<4.5||e.fontSize<11).map(e=>({view:v.view,...e})));
  await writeFile(path.join(output,'readability.json'),JSON.stringify({criteria:'Meaning-critical HTML text: at least11px and4.5:1 foreground contrast; SVG and image overlays require visual review.',issues:contrastIssues,all:readability},null,2));
  console.log('READABILITY_ISSUES '+JSON.stringify(contrastIssues));
+ await check('Meaning-critical text meets the readability gate',async()=>assert.deepEqual(contrastIssues,[]));
 }catch(error){results.push({name:'Audit infrastructure',status:'failed',error:String(error.stack||error)});console.error(error)}
 finally{
  await writeFile(path.join(output,'results.json'),JSON.stringify({fixture:'public synthetic demo',results,consoleErrors,networkErrors},null,2));

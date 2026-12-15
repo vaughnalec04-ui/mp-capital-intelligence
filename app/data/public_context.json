@@ -19,7 +19,7 @@
     {
       "id": "10x",
       "name": "10X",
-      "location": "Northlake, Texas \u2014 separate 120-acre campus near Independence",
+      "location": "Northlake, Texas — separate 120-acre campus near Independence",
       "description": "Planned magnet manufacturing campus. Public plans target commissioning in 2028; the Fall 2026 presentation specifies late 2028.",
       "capacity": 7000,
       "capacity_label": "Projected MT/year of magnets after commissioning and scaling",
@@ -41,8 +41,8 @@
         "independence"
       ],
       "category": "milestone",
-      "published": "Undated",
-      "as_of": "Undated current facility page",
+      "published": "2026-11-06",
+      "as_of": "2026-09-30; facility page undated",
       "source": {
         "id": "P01",
         "title": "Independence | MP Materials",
@@ -53,14 +53,14 @@
         "P01",
         "P02"
       ],
-      "implication": "Organize the overview by metallization, alloying, powder metallurgy, sintering/finishing and NPI, while retaining the actual internal project mapping.",
+      "implication": "Manufacturing start, equipment acceptance and stable output are different milestones. The invoice record supports a cost view; it does not establish production readiness or utilization.",
       "limitations": "A facility description and start milestone do not establish current utilization, finished-product yield, asset acceptance or individual project completion.",
       "status": "published_fact",
       "scope": {
         "site": "Independence, Fort Worth, Texas",
         "entity": "MP Materials / Magnetics operations"
       },
-      "source_locator": "P01 facility overview; P02 Note 1 and Magnetics discussion",
+      "source_locator": "P01 facility overview (undated); P02 Note 1 and Magnetics discussion, quarter ended September 30, 2026",
       "metrics": [
         {
           "label": "Facility area",
@@ -81,10 +81,10 @@
       ],
       "category": "capacity",
       "published": "Undated",
-      "as_of": "Fall 2026; hosted in November 2026 directory",
+      "as_of": "Fall 2026",
       "source": {
         "id": "P03",
-        "title": "MP Materials Corporate Overview \u2014 Fall 2026",
+        "title": "MP Materials Corporate Overview — Fall 2026",
         "url": "https://s25.q4cdn.com/570172628/files/doc_downloads/2026/11/MP-Materials-Overview-Fall-2026.pdf",
         "publisher": "MP Materials"
       },
@@ -92,7 +92,7 @@
         "P03",
         "P02"
       ],
-      "implication": "Show planned capacity, commissioning and commercial shipment gates separately. The 10,000 MT/year platform total must not be labeled as 10X-only capacity.",
+      "implication": "Commissioning, customer qualification and commercial shipments are distinct delivery gates. The combined capacity target cannot establish either site’s current output or utilization.",
       "limitations": "These are published targets; this research does not verify that the Q4 2026 sales target has been achieved. Distinguish capacity from actual output.",
       "status": "published_target",
       "scope": {
@@ -134,7 +134,7 @@
       "as_of": "2026-02-26",
       "source": {
         "id": "P04",
-        "title": "MP Materials Selects Northlake, Texas, as the Site of \u201c10X,\u201d a New U.S. Rare Earth Magnet Manufacturing Campus",
+        "title": "MP Materials Selects Northlake, Texas, as the Site of “10X,” a New U.S. Rare Earth Magnet Manufacturing Campus",
         "url": "https://www.mpmaterials.com/news/mp-materials-selects-northlake-texas-as-the-site-of-10X-a-new-us-rare-earth-magnet-manufacturing-campus",
         "publisher": "MP Materials"
       },
@@ -142,7 +142,7 @@
         "P04",
         "P05"
       ],
-      "implication": "Maintain distinct site and capital-program dimensions so Independence costs, 10X investment and shared support do not merge by name.",
+      "implication": "The announced campus investment is broader than an EPC purchase order. Shared support and project costs need site-specific attribution before they can be compared with that investment plan.",
       "limitations": "The investment and jobs figures are announced project expectations, not completed expenditures, actual headcount or an authorized contractor budget.",
       "status": "published_target",
       "scope": {
@@ -176,7 +176,7 @@
     {
       "id": "PC04",
       "title": "Texas ramp-up depends on upstream feedstock and recycling",
-      "value": "Mountain Pass \u2192 Texas",
+      "value": "Mountain Pass → Texas",
       "summary": "The 10X announcement says light and heavy rare-earth inputs will come from Mountain Pass and Texas magnet-production scrap will return through recycling circuits in Texas and California.",
       "site_ids": [
         "independence",
@@ -187,14 +187,14 @@
       "as_of": "2026-02-26",
       "source": {
         "id": "P04",
-        "title": "MP Materials Selects Northlake, Texas, as the Site of \u201c10X,\u201d a New U.S. Rare Earth Magnet Manufacturing Campus",
+        "title": "MP Materials Selects Northlake, Texas, as the Site of “10X,” a New U.S. Rare Earth Magnet Manufacturing Campus",
         "url": "https://www.mpmaterials.com/news/mp-materials-selects-northlake-texas-as-the-site-of-10X-a-new-us-rare-earth-magnet-manufacturing-campus",
         "publisher": "MP Materials"
       },
       "source_ids": [
         "P04"
       ],
-      "implication": "An executive dependency view should connect feedstock availability, equipment readiness, qualification, manufacturing throughput and recycling readiness to each site.",
+      "implication": "Texas delivery plans depend on upstream material and recycling readiness as well as local construction. A completed installation alone does not establish readiness of the full production chain.",
       "limitations": "This is the announced supply-chain design, not evidence of a present shortage, outage or failure. Public process descriptions do not give live inventory or delivery data.",
       "status": "published_plan",
       "scope": {
@@ -213,8 +213,8 @@
         "10x"
       ],
       "category": "incentive",
-      "published": "2026-02-26",
-      "as_of": "2026-02-26",
+      "published": "2026-11-06",
+      "as_of": "2026-09-30",
       "source": {
         "id": "P05",
         "title": "Governor Abbott Announces MP Materials Rare Earth Magnet Manufacturing Expansion In Northlake",
@@ -225,14 +225,14 @@
         "P05",
         "P02"
       ],
-      "implication": "Track award ceiling, eligible cost basis, approved claim, recognized amount and cash received as different measures.",
+      "implication": "Grant ceilings, eligible costs, approved claims, accounting recognition and cash receipts answer different questions. Contractor charges alone do not establish an incentive receivable or cash benefit.",
       "limitations": "An award or accounting recognition is not proof that the full grant has been received. Do not allocate these incentives to Independence or net them against unrelated vendor charges.",
-      "status": "published_fact",
+      "status": "published_conditional_incentive",
       "scope": {
         "site": "10X, Northlake",
         "entity": "MP Materials; Texas grant programs"
       },
-      "source_locator": "P05 opening paragraphs; P02 Note 15, Government Grants",
+      "source_locator": "P05 February 26, 2026 award announcement; P02 Note 15, Government Grants, nine months ended September 30, 2026",
       "metrics": [
         {
           "label": "Announced TEF grant",
@@ -258,7 +258,7 @@
       "id": "PC06",
       "title": "A local jobs grant has a measurable future threshold",
       "value": "$1M conditional grant",
-      "summary": "Northlake\u2019s May 21, 2026 briefing lists a $1 million jobs grant tied to at least 1,000 jobs by end-2029; a first $350,000 installment is linked to 350 jobs and was not expected before FY2027.",
+      "summary": "Northlake’s May 21, 2026 briefing lists a $1 million jobs grant tied to at least 1,000 jobs by end-2029; a first $350,000 installment is linked to 350 jobs and was not expected before FY2027.",
       "site_ids": [
         "10x"
       ],
@@ -267,21 +267,21 @@
       "as_of": "2026-05-21",
       "source": {
         "id": "P06",
-        "title": "Northlake EDC/CDC Joint Meeting Slides \u2014 May 21, 2026, Current Incentive Agreements/Obligations",
+        "title": "Northlake EDC/CDC Joint Meeting Slides — May 21, 2026, Current Incentive Agreements/Obligations",
         "url": "https://www.town.northlake.tx.us/AgendaCenter/ViewFile/Agenda/_01012026-431?packet=true",
         "publisher": "Town of Northlake"
       },
       "source_ids": [
         "P06"
       ],
-      "implication": "Keep the job-count definition, verification date and installment thresholds visible in a future incentive-progress panel.",
+      "implication": "The relevant measure is qualifying jobs under the incentive agreement. Contractor time sheets and badge counts cannot establish that employment threshold or the grant payment due.",
       "limitations": "This is a municipal briefing summary. Obtain the executed agreement and later reporting before judging eligibility, payment status or compliance.",
       "status": "published_conditional_incentive",
       "scope": {
         "site": "Northlake / 10X program",
         "entity": "MP Materials grant described by Town of Northlake"
       },
-      "source_locator": "Combined packet PDF p95, Current Incentive Agreements/Obligations",
+      "source_locator": "P06 combined packet PDF p95; May 21, 2026 meeting briefing, Current Incentive Agreements/Obligations",
       "metrics": [
         {
           "label": "Jobs grant ceiling",
@@ -300,8 +300,8 @@
     {
       "id": "PC07",
       "title": "Independence has public tax-abatement evidence requirements",
-      "value": "Up to 50% \u00b7 7 years",
-      "summary": "The 2022 county agreement provides up to 50% abatement of incremental eligible-property taxes for seven years, conditional on investment and operating requirements. It calls for asset costs and vendor invoice/payment records; the completion report can reconcile the general ledger to the property rendition.",
+      "value": "Up to 50% · 7 years",
+      "summary": "The 2022 county agreement provides up to 50% abatement of eligible incremental county property taxes for seven years, conditional on investment, jobs and spending requirements. It calls for asset costs and vendor invoice/payment records; the completion report can reconcile the general ledger to the property rendition.",
       "site_ids": [
         "independence"
       ],
@@ -310,7 +310,7 @@
       "as_of": "2022-12-06",
       "source": {
         "id": "P07",
-        "title": "Approval of Tax Abatement Agreement Between Tarrant County and MP Magnetics LLC, City of Fort Worth \u2014 reference 139805",
+        "title": "Approval of Tax Abatement Agreement Between Tarrant County and MP Magnetics LLC, City of Fort Worth — reference 139805",
         "url": "https://www.tarrantcountytx.gov/content/dam/main/OpenBooks/2026_transparency_stars/tax-abatement-agreements/139805_MPMagneticsAbatementAgreement_accessible.pdf",
         "publisher": "Tarrant County"
       },
@@ -318,14 +318,14 @@
         "P07",
         "P08"
       ],
-      "implication": "Add an asset-level evidence lens linking equipment and construction cost to invoices, payment dates, fixed assets, location and applicable incentive rules.",
-      "limitations": "This historic agreement does not prove current compliance, the benefit actually earned, current assessed value or that every present project cost qualifies. County and city abatements are different agreements.",
+      "implication": "Invoice-to-asset traceability and payment evidence matter beyond the contractor review: the county agreement connects them to the property eligible for abatement.",
+      "limitations": "The agreement excludes land and hospital district taxes. It does not establish current compliance, benefits earned, current assessed value or eligibility of every project cost. County and city abatements are separate agreements.",
       "status": "published_agreement",
       "scope": {
         "site": "13840 Independence Parkway, Fort Worth",
         "entity": "MP Magnetics LLC; Tarrant County agreement"
       },
-      "source_locator": "P07 PDF pp4,7\u201310; P08 city authorization",
+      "source_locator": "P07 PDF pp4,7–10; P08 city authorization",
       "metrics": [
         {
           "label": "County maximum abatement",
@@ -361,7 +361,7 @@
       "source_ids": [
         "P02"
       ],
-      "implication": "Distinguish construction spend, placed-in-service evidence and tax-credit recognition in any asset view.",
+      "implication": "Invoice cost alone does not establish credit eligibility. Asset identity and evidence of when equipment entered service connect the construction record to the disclosed tax treatment.",
       "limitations": "This disclosure is not a tax return or a list of eligible assets. It does not imply that all site spending receives the same credit.",
       "status": "published_fact",
       "scope": {
@@ -382,7 +382,7 @@
       "id": "PC09",
       "title": "10X has a long-term offtake commitment",
       "value": "10-year offtake",
-      "summary": "The July 2025 partnership announcement describes a ten-year commitment intended to ensure purchase of all 10X magnets by defense and commercial customers.",
+      "summary": "The July 2025 partnership announcement describes a commitment intended to ensure purchase of all 10X magnets by defense and commercial customers for ten years following construction of the facility.",
       "site_ids": [
         "10x"
       ],
@@ -398,20 +398,20 @@
       "source_ids": [
         "P09"
       ],
-      "implication": "Frame commissioning and qualified-production milestones against contracted demand, while keeping the agreement-defined performance measures separate.",
+      "implication": "The demand commitment increases the importance of commissioning and qualified production. It does not establish current sales, cash receipts or achievement of the facility’s output targets.",
       "limitations": "An offtake commitment is not realized revenue or current output. The detailed agreements and subsequent filings govern timing, conditions and economic terms.",
       "status": "published_commercial_commitment",
       "scope": {
         "site": "10X",
         "entity": "MP Materials and U.S. defense department"
       },
-      "source_locator": "Exhibit 99.1, ten-year offtake bullet",
+      "source_locator": "P09 Exhibit 99.1, ten-year offtake bullet; term follows construction of 10X",
       "metrics": []
     },
     {
       "id": "PC10",
       "title": "SEC segment totals are broader than one facility",
-      "value": "Segment \u2260 site",
+      "value": "Segment ≠ site",
       "summary": "The Q3 filing places Independence and 10X together in Magnetics. It describes capitalized expenditures across both Texas facilities and Mountain Pass projects.",
       "site_ids": [],
       "category": "corporate",
@@ -426,7 +426,7 @@
       "source_ids": [
         "P02"
       ],
-      "implication": "Label every public financial number by reporting scope. Public segment or corporate capital figures must not become Independence-only actuals or contractor-budget benchmarks.",
+      "implication": "Public financial totals provide context for the capital program. They cannot reconcile a contractor purchase order or measure one facility’s budget variance without project and asset detail.",
       "limitations": "Public financial statements do not provide the same project, PO, asset and vendor detail as the internal ledger.",
       "status": "published_fact",
       "scope": {
@@ -446,7 +446,7 @@
       "publication_date": null,
       "as_of_label": "Undated current facility page",
       "source_type": "Company facility disclosure",
-      "locator": "America\u2019s rare earth production hub; Our capabilities; Explore Independence"
+      "locator": "America’s rare earth production hub; Our capabilities; Explore Independence"
     },
     {
       "id": "P02",
@@ -461,17 +461,17 @@
     },
     {
       "id": "P03",
-      "title": "MP Materials Corporate Overview \u2014 Fall 2026",
+      "title": "MP Materials Corporate Overview — Fall 2026",
       "publisher": "MP Materials",
       "url": "https://s25.q4cdn.com/570172628/files/doc_downloads/2026/11/MP-Materials-Overview-Fall-2026.pdf",
       "publication_date": null,
-      "as_of_label": "Fall 2026; hosted in November 2026 directory",
+      "as_of_label": "Fall 2026; exact publication date not stated in the presentation",
       "source_type": "Company investor presentation",
-      "locator": "PDF pages 12\u201313, 18\u201319"
+      "locator": "PDF pages 12–13, 18–19"
     },
     {
       "id": "P04",
-      "title": "MP Materials Selects Northlake, Texas, as the Site of \u201c10X,\u201d a New U.S. Rare Earth Magnet Manufacturing Campus",
+      "title": "MP Materials Selects Northlake, Texas, as the Site of “10X,” a New U.S. Rare Earth Magnet Manufacturing Campus",
       "publisher": "MP Materials",
       "url": "https://www.mpmaterials.com/news/mp-materials-selects-northlake-texas-as-the-site-of-10X-a-new-us-rare-earth-magnet-manufacturing-campus",
       "publication_date": "2026-02-26",
@@ -491,29 +491,30 @@
     },
     {
       "id": "P06",
-      "title": "Northlake EDC/CDC Joint Meeting Slides \u2014 May 21, 2026, Current Incentive Agreements/Obligations",
+      "title": "Northlake EDC/CDC Joint Meeting Slides — May 21, 2026, Current Incentive Agreements/Obligations",
       "publisher": "Town of Northlake",
       "url": "https://www.town.northlake.tx.us/AgendaCenter/ViewFile/Agenda/_01012026-431?packet=true",
       "publication_date": null,
       "as_of_date": "2026-05-21",
       "source_type": "Municipal meeting presentation",
       "locator": "Combined PDF physical page 95 (zero-based page 94), May 21, 2026 meeting section",
-      "date_note": "URL includes 01012026, but this combined packet contains several meeting decks; the relevant slide belongs to May 21, 2026."
+      "date_note": "URL includes 01012026, but this combined packet contains several meeting decks; the relevant slide belongs to May 21, 2026.",
+      "as_of_label": "May 21, 2026 meeting briefing; upload date not established"
     },
     {
       "id": "P07",
-      "title": "Approval of Tax Abatement Agreement Between Tarrant County and MP Magnetics LLC, City of Fort Worth \u2014 reference 139805",
+      "title": "Approval of Tax Abatement Agreement Between Tarrant County and MP Magnetics LLC, City of Fort Worth — reference 139805",
       "publisher": "Tarrant County",
       "url": "https://www.tarrantcountytx.gov/content/dam/main/OpenBooks/2026_transparency_stars/tax-abatement-agreements/139805_MPMagneticsAbatementAgreement_accessible.pdf",
       "publication_date": "2022-12-06",
       "as_of_date": "2022-12-06",
       "source_type": "Public executed agreement and county agenda package",
-      "locator": "PDF pp1\u20132 summary; pp4,7\u20139 county terms; p9 eligible-property/invoice reports; p10 reconciliation; pp15\u201316 signatures/notarization",
+      "locator": "PDF pp1–2 summary; pp4,7–9 county terms; p9 eligible-property/invoice reports; p10 reconciliation; pp15–16 signatures/notarization",
       "date_note": "Hosting directory is 2026 transparency disclosures; underlying county action is dated December 6, 2022."
     },
     {
       "id": "P08",
-      "title": "City of Fort Worth Legislation Details \u2014 M&C 22-0068",
+      "title": "City of Fort Worth Legislation Details — M&C 22-0068",
       "publisher": "City of Fort Worth",
       "url": "https://fortworthgov.legistar.com/ViewReport.ashx?GID=696&GUID=E90BFEAF-BDD8-4E5A-B595-E17D9DF6AF45&ID=5386413&M=R&N=Master&Title=Legislation+Details",
       "publication_date": "2022-01-25",
@@ -529,7 +530,7 @@
       "publication_date": "2025-07-10",
       "as_of_date": "2025-07-10",
       "source_type": "Company announcement filed with SEC",
-      "locator": "10-year magnet offtake bullet, HTML lines 25\u201328"
+      "locator": "10-year magnet offtake bullet, HTML lines 25–28"
     },
     {
       "id": "P10",
@@ -574,7 +575,7 @@
         1364
       ],
       "photo_credit": "MP Materials",
-      "official_description": "An aerial view of MP Materials\u2019 Independence facility in Fort Worth, Texas, illustrating the scale of operations at this critical manufacturing hub.",
+      "official_description": "An aerial view of MP Materials’ Independence facility in Fort Worth, Texas, illustrating the scale of operations at this critical manufacturing hub.",
       "media_kit_id": "independence_11",
       "sha256": "02111499573e84d4306234d14b490b63227a59f08ee31b269577c0e73c89e1eb",
       "modified": false,
@@ -588,7 +589,7 @@
   "tax_information_boundary": {
     "source_id": "P10",
     "fact": "Federal tax returns and return information are generally confidential under section 6103.",
-    "app_implication": "Use SEC tax disclosures, public incentive agreements, municipal records and verified property assessments as public context. Do not imply that corporate income-tax returns were retrieved or are publicly available.",
+    "app_implication": "This view uses public SEC disclosures and incentive agreements. Corporate income-tax returns, current property-tax payment records and current incentive-compliance certifications are outside the supplied evidence.",
     "not_obtained": [
       "MP corporate income-tax returns",
       "Current property account assessment or tax-payment ledger",

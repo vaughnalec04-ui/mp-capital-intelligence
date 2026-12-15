@@ -53,6 +53,8 @@ A separately supplied `snapshot.json` contains the reviewed analytical model and
 
 The importer prefers paths within the current bundle over stale absolute paths from a previous computer. When a SHA-256 is present in the manifest, it must match the original. The script prints a summary and exits unsuccessfully if any source could not be imported. Review that result before presenting the collection as complete.
 
+Source paths, hashes and snapshot structure are checked before import. A failed extraction does not activate the new reviewed snapshot or remove the demo collection. Successfully indexed evidence may remain available for a retry, but the previous analytical snapshot remains in place. Snapshot validation checks the presentation contract; a separate numerical and evidentiary review is still required.
+
 Imported originals stay in the evidence bundle. Keep that folder in its chosen location after indexing. Browser uploads are copied into runtime `originals/` instead. Reimporting an unchanged collection recognizes matching contents and source aliases.
 
 To install or update only a reviewed snapshot and its catalog classifications:
@@ -78,3 +80,7 @@ A snapshot without its originals can display analytical results, but source dril
 The upload API permits up to **150 MiB combined** and 200 direct files in a request. ZIP packages have additional limits on expanded size, depth and member count. Parser limits fail explicitly rather than claiming that a truncated workbook or PDF was fully indexed. Errors and extraction warnings appear in the job result and document metadata.
 
 Search results and extracted tables should be checked against the original when layout, signatures, scans or multi-column text affect interpretation. A source pointer is a traceable reference, not an assertion that every element of the source has been visually certified.
+
+Unicode text exports with UTF-16 or UTF-32 byte-order marks are supported, alongside UTF-8 and the documented legacy text fallback. Damaged or unidentifiable NUL-filled text fails explicitly. Workbook extraction checks the observed cells rather than trusting a potentially incorrect saved worksheet dimension. Text-line and DOCX paragraph/table locators preserve the particular passage returned by search.
+
+When no passage matches all query terms, evidence search can broaden to individual-term matches. The interface labels that broader result. Searchable text, OCR warnings, document authority and the validity of an analytical conclusion remain separate concepts.

@@ -7,3 +7,51 @@
 @media print{@page{size:A4;margin:12mm}body{background:white;font-size:10px}.sidebar,.topbar,.app-footer,.heading-actions,.btn,.icon-button,.backdrop,.detail-drawer,.modal,.toast,.no-print{display:none!important}.main-shell{margin:0}main{padding:0;max-width:none;min-height:0}.hero{min-height:170px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero-content{padding:20px}.hero h2{font-size:24px}.hero p{font-size:10px}.hero-marker{display:none}.kpi-grid{grid-template-columns:repeat(4,1fr);gap:9px}.kpi-card{padding:13px;min-height:100px;break-inside:avoid}.kpi-value{font-size:22px}.kpi-icon{display:none}.two-col,.two-col.equal{grid-template-columns:1.4fr 1fr;gap:12px}.card{padding:15px;break-inside:avoid;border-radius:10px}.chart-note{font-size:8px}.insight-grid{grid-template-columns:repeat(3,1fr);gap:10px}.insight-card{padding:13px;break-inside:avoid}.insight-card h3{font-size:11px}.insight-card p{font-size:9px}.donut-layout{grid-template-columns:1fr;gap:12px}.donut{height:105px;width:105px}.donut:after{inset:14px}.donut-center strong{font-size:15px}.donut-center small{font-size:7px}.donut-legend{gap:7px}.print-only{display:block}.page-heading{margin-bottom:15px}.page-heading h1{font-size:24px}.intelligence-strip{break-inside:avoid}.chip,.bar-fill,.legend-dot,.donut,.hero-photo{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 .rotate-left{transform:rotate(180deg)}
+
+/* Readability for executive review: qualifiers remain as legible as headlines. */
+:root{--muted:#5d7189;--blue:#2867db;--blue-dark:#1d54b9}
+.eyebrow,.card-heading .eyebrow{font-size:10px;color:#576f89;letter-spacing:1.35px}
+.chart-note,.fine-print,.kpi-sub,.public-limit{font-size:12px;color:#526a83;line-height:1.65}
+.chart-note strong{color:#405c7a}
+.kpi-sub{max-width:100%;padding-right:0}.kpi-spark{display:none}
+.chart-legend,.bar-row-sub,.donut-legend-row,.state-legend{font-size:11px;color:#4f6882}
+.svg-chart text{font-size:11px;fill:#526b85}
+.chip{font-size:11px;line-height:1.35;white-space:normal}
+.chip.blue{color:#285aa8;background:#edf3ff}
+.chip.coral{color:#a34232;background:#fff0eb}
+.chip.amber{color:#805909;background:#fff5e2}
+.chip.green{color:#276d5c;background:#eaf7f1}
+.chip.purple{color:#65508f;background:#f2eefa}
+.chip.gray,.chip.outline{color:#52657c}
+.data-table th{font-size:11px;color:#4d657e}
+.data-table td{font-size:12px;color:#4e647d}
+.data-table .number{color:#284f78}
+.negative{color:#9c4933!important}
+.source-link,.source-pills button{font-size:11px;color:#315f9d}
+.page-heading p,.section-row p,.analysis-intro p,.intelligence-strip p,.drawer-summary{color:#587089}
+.amount-meaning,.case-scope{display:block;font-size:11px;line-height:1.55;color:#526a83;margin-top:7px;max-width:100%;white-space:normal}
+.case-scope{padding-top:7px;border-top:1px solid #d9e5f1;color:#3f5b7c}
+.insight-footer{align-items:flex-end}.insight-footer>div{min-width:0;flex:1}
+.insight-card p{font-size:12px;color:#536b83}
+.finding-row-meta,.finding-amount small,.finding-row p{color:#567089}
+.public-fact .fact-summary{font-size:13px;line-height:1.7;color:#49627b}
+.public-fact-top{align-items:flex-start;flex-wrap:wrap}
+.public-fact-top small{font-size:11px;color:#526b83}
+.public-fact .implication p{font-size:12px;color:#49627b}
+.public-fact .implication span{font-size:10px;color:#526b83}
+.fact-timing{font-size:11px;line-height:1.6;color:#526b83;margin:0 0 12px}
+.public-sources{margin-top:14px;padding-top:12px;border-top:1px solid #e0e9f2}
+.public-sources summary{cursor:pointer;color:#315e98;font-size:12px;line-height:1.5}
+.public-sources>p{font-size:11px;line-height:1.6;color:#536d86;margin:10px 0}
+.public-sources .public-source{font-size:11px;line-height:1.6;align-items:flex-start;color:#315e98}
+.public-sources .public-source span{overflow-wrap:anywhere}
+.document-meta small,.document-meta strong,.page-label{color:#4d6680}
+.document-meta small{font-size:10px}.document-meta strong{font-size:12px}
+.document-page pre{font-size:12px;line-height:1.75;color:#3e5873}
+.focused-row{background:#edf4ff;border:1px solid #bad0f0;border-radius:8px;padding:14px;margin:10px 0}
+.source-context{margin-top:10px}.source-context summary{font-size:12px;color:#315e98;cursor:pointer;margin-bottom:12px}
+.evidence-card-title{flex-wrap:wrap;font-size:11px;color:#47627d}
+.evidence-card p,.drawer-section p,.drawer-section li{font-size:13px;color:#465f79}
+.table-footer{color:#536c87;font-size:11px}
+.insights-toolbar,.table-toolbar{flex-wrap:wrap}
+.segmented{max-width:100%;overflow-x:auto}

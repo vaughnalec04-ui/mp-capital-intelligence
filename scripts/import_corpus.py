@@ -20,7 +20,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.documents import DocumentError, DocumentStore, ID_PATTERN, is_within, sha256_file  # noqa: E402
+from app.documents import DocumentError, DocumentStore, ID_PATTERN, is_within, load_snapshot, sha256_file  # noqa: E402
 
 
 def read_records(path: Path) -> list[dict]:
@@ -138,6 +138,7 @@ def remove_demo_index(store: DocumentStore) -> None:
         ids = [row["id"] for row in conn.execute("SELECT id,source_path FROM documents")
                if is_within(Path(row["source_path"]).resolve(), sample_root)]
         for identifier in ids:
+            conn.execute("DELETE FROM upload_scopes WHERE document_id=?", (identifier,))
             conn.execute("DELETE FROM chunks_fts WHERE rowid IN (SELECT id FROM chunks WHERE document_id=?)", (identifier,))
             conn.execute("DELETE FROM chunks WHERE document_id=?", (identifier,))
             conn.execute("DELETE FROM aliases WHERE document_id=?", (identifier,))
@@ -145,9 +146,7 @@ def remove_demo_index(store: DocumentStore) -> None:
 
 
 def install_snapshot(source: Path, data_dir: Path) -> None:
-    value = json.loads(source.read_text(encoding="utf-8"))
-    if not isinstance(value, dict):
-        raise DocumentError("Reviewed snapshot must be a JSON object.")
+    value = load_snapshot(source, expected_mode="actual")
     target = data_dir / "snapshot.json"
     temp = target.with_name("snapshot." + uuid.uuid4().hex + ".tmp")
     temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -157,6 +156,7 @@ def install_snapshot(source: Path, data_dir: Path) -> None:
 def import_corpus(analysis_dir: Path | None, data_dir: Path, snapshot: Path | None = None) -> dict:
     store = DocumentStore(data_dir)
     result = {"imported": 0, "duplicates": 0, "metadata_updated": 0, "originals_relinked": 0,
+              "extractions_refreshed": 0,
               "errors": [], "snapshot_installed": False}
     # Validate before changing the existing local collection.
     entries = []
@@ -170,52 +170,78 @@ def import_corpus(analysis_dir: Path | None, data_dir: Path, snapshot: Path | No
     classification_snapshot = snapshot or (store.data_dir / "snapshot.json")
     reviewed_by_id = {}
     if classification_snapshot.is_file():
-        candidate = json.loads(classification_snapshot.read_text(encoding="utf-8"))
-        if not isinstance(candidate, dict):
-            raise DocumentError("Reviewed snapshot must be a JSON object.")
+        candidate = load_snapshot(classification_snapshot, expected_mode="actual")
         for entry in candidate.get("documents", []):
             identifier = entry.get("source_id") or entry.get("id")
             if identifier:
                 reviewed_by_id[identifier] = entry
     elif snapshot:
         raise DocumentError("The reviewed snapshot file was not found.")
-    if analysis_dir or snapshot:
-        remove_demo_index(store)
-    for index, entry in enumerate(entries, 1):
-        identifier = entry.get("id") or entry.get("source_id")
+    # Check the whole manifest before replacing the current demo/review. A typo,
+    # missing original, changed hash or bad extraction record must not silently
+    # activate a full reviewed dashboard over an incomplete evidence collection.
+    prepared, identifiers = [], set()
+    for entry in entries:
+        identifier = (entry.get("id") or entry.get("source_id")) if isinstance(entry, dict) else None
         try:
-            if not identifier or not ID_PATTERN.fullmatch(identifier):
+            if not isinstance(identifier, str) or not ID_PATTERN.fullmatch(identifier):
                 raise DocumentError("Manifest entry is missing a valid source ID.")
+            if identifier in identifiers:
+                raise DocumentError("The manifest repeats a source ID; each record must have a unique identifier.")
+            identifiers.add(identifier)
             path = find_source(analysis_dir, entry)
-            if entry.get("sha256") and sha256_file(path) != entry["sha256"]:
+            digest = sha256_file(path)
+            if entry.get("sha256") and digest != entry["sha256"]:
                 raise DocumentError("Source hash differs from the manifest; pre-extracted evidence may be stale.")
+            current = store.get_document(identifier)
+            if current and current["sha256"] != digest:
+                raise DocumentError("Source ID already refers to different content; use a new source ID.")
+            native = read_records(analysis_dir / "text" / f"{identifier}.json") if path.suffix.lower() == ".pdf" else None
+            ocr = read_ocr_records(analysis_dir / "text", identifier) if path.suffix.lower() == ".pdf" else None
+            prepared.append((entry, identifier, path, native, ocr))
+        except (DocumentError, OSError, ValueError, TypeError, KeyError) as exc:
+            result["errors"].append({"source_id": identifier, "error": str(exc)})
+    if result["errors"]:
+        result["notice"] = "Manifest validation failed. The existing source collection and analytical snapshot were retained."
+        result["collection"] = store.stats()
+        return result
+
+    pending_classifications = {}
+    for index, (entry, identifier, path, native, ocr) in enumerate(prepared, 1):
+        try:
             relative = entry.get("relative_path") or path.name
-            page_text = analysis_dir / "text" / f"{identifier}.json"
             reviewed = reviewed_by_id.get(identifier)
             kind = ((reviewed or {}).get("category") or entry.get("kind") or infer_role(relative))
             project = ((reviewed or {}).get("project") or entry.get("project") or infer_project(relative))
             output = store.add_document(path, filename=path.name, source_id=identifier,
                                         relative_path=relative, kind=kind, project=project, copy_original=False,
-                                        preextracted=read_records(page_text) if path.suffix.lower() == ".pdf" else None,
-                                        ocr_pages=read_ocr_records(analysis_dir / "text", identifier)
-                                        if path.suffix.lower() == ".pdf" else None)
+                                        preextracted=native, ocr_pages=ocr)
             if output["duplicate"] and relink_missing_original(store, output["document"]["id"], path):
                 result["originals_relinked"] += 1
+            if output.get("extraction_refreshed"):
+                result["extractions_refreshed"] += 1
             # An alias may share content with an earlier source. The canonical source's
             # reviewed labels take precedence over another duplicate's folder labels.
             canonical_reviewed = reviewed_by_id.get(output["document"]["id"]) or reviewed
             if canonical_reviewed:
-                if store.update_classification(output["document"]["id"],
-                                               kind=canonical_reviewed.get("category") or kind,
-                                               project=canonical_reviewed.get("project") or project,
-                                               reviewed=canonical_reviewed):
-                    result["metadata_updated"] += 1
+                pending_classifications.setdefault(output["document"]["id"], {
+                    "kind": canonical_reviewed.get("category") or kind,
+                    "project": canonical_reviewed.get("project") or project,
+                    "reviewed": canonical_reviewed,
+                })
             result["duplicates" if output["duplicate"] else "imported"] += 1
             print(f"[{index}/{len(entries)}] {identifier}: {'deduplicated' if output['duplicate'] else 'indexed'}", flush=True)
         except Exception as exc:
             result["errors"].append({"source_id": identifier, "error": str(exc)})
             print(f"[{index}/{len(entries)}] {identifier}: ERROR {exc}", file=sys.stderr, flush=True)
-    if snapshot:
+    if result["errors"]:
+        result["notice"] = "Some source files could not be indexed. The previous analytical snapshot and demo sources were retained; successfully indexed evidence remains available for retry."
+    elif analysis_dir or snapshot:
+        remove_demo_index(store)
+        for identifier, classification in pending_classifications.items():
+            if store.update_classification(identifier, **classification):
+                result["metadata_updated"] += 1
+    if snapshot and not result["errors"]:
         install_snapshot(snapshot, store.data_dir)
         result["snapshot_installed"] = True
         # --snapshot alone also updates existing labels without requiring another

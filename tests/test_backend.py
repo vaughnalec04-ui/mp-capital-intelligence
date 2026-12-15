@@ -20,6 +20,14 @@ from app.main import create_app
 from scripts.import_corpus import import_corpus
 
 
+def example_snapshot(*, reviewed=False, **changes):
+    value = json.loads((Path(__file__).resolve().parents[1] / "app" / "data" / "demo.json").read_text())
+    if reviewed:
+        value["meta"]["mode"] = "actual"
+    value.update(changes)
+    return value
+
+
 def make_pdf() -> bytes:
     doc = fitz.open()
     page = doc.new_page()
@@ -56,7 +64,7 @@ class BackendTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.data = self.root / "data"
         self.demo = self.root / "demo.json"
-        self.demo.write_text(json.dumps({"title": "Synthetic fixture", "kpis": []}))
+        self.demo.write_text(json.dumps(example_snapshot()))
         self.app = self.new_app()
         self.client = TestClient(self.app)
         self.client.__enter__()
@@ -92,7 +100,7 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(answer["label"], "Evidence search")
         self.assertTrue(answer["citations"])
         self.assertIn("no new financial", answer["answer"])
-        self.assertEqual(self.client.get("/api/snapshot").json()["kpis"], original["kpis"])
+        self.assertEqual(self.client.get("/api/snapshot").json()["metrics"], original["metrics"])
         self.assertFalse(self.client.get("/api/snapshot").json()["_meta"]["uploads_recalculate_snapshot"])
         with TestClient(self.new_app()) as restarted:
             self.assertEqual(restarted.get("/api/search", params={"q": "waiver"}).json()["total"], 1)
@@ -215,7 +223,7 @@ class BackendTests(unittest.TestCase):
         (analysis / "manifest.json").write_text(json.dumps(manifest))
         (analysis / "text" / "F001.ocr.json").write_text(json.dumps([{"page": 2, "text": "Supplied uncertain OCR reference silver", "word_confidence_mean": 61.2}]))
         snapshot = self.root / "reviewed.json"
-        snapshot.write_text(json.dumps({"title": "Separately reviewed synthetic test", "kpis": [1]}))
+        snapshot.write_text(json.dumps(example_snapshot(reviewed=True)))
         result = import_corpus(analysis, self.data, snapshot)
         self.assertEqual(result["imported"], 1)
         self.assertEqual(result["duplicates"], 1)
@@ -256,11 +264,11 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(first["imported"], 2)
         original_hashes = {d["id"]: d["sha256"] for d in self.client.get("/api/documents").json()["documents"]}
         snapshot = self.root / "classification.json"
-        snapshot.write_text(json.dumps({"documents": [
+        snapshot.write_text(json.dumps(example_snapshot(reviewed=True, documents=[
             {"source_id": "F001", "category": "agreement", "project": "portfolio", "project_name": "Shared references"},
             {"source_id": "F095", "category": "invoice", "project": "unmapped", "project_name": "Unmapped",
              "applicability": "Synthetic source conflict. Do not infer the project from the folder."},
-        ]}))
+        ])))
         # Snapshot-only application must safely repair an existing index.
         second = import_corpus(None, self.data, snapshot)
         self.assertEqual(second["metadata_updated"], 2)

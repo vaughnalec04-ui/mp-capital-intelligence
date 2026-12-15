@@ -35,13 +35,13 @@ export function workforceChart(rows){
  const W=790,H=250,left=45,right=34,top=20,bottom=36,cw=W-left-right,ch=H-top-bottom;
  const maxH=Math.max(...observations.map(r=>Number(r.hours||0)),1),ceiling=Math.ceil(maxH/1000)*1000||1000;
  const maxP=Math.max(...observations.map(r=>Number(r.people||0)),1),maxPeople=Math.ceil(maxP/50)*50||50;
- let svg=`<svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Labor hours and distinct active people by calendar week, with separate axes and gaps where observations are missing">`;
+ let svg=`<svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Labor hours and distinct active worker IDs by calendar week, with separate axes and gaps where observations are missing">`;
  for(let i=0;i<=4;i++){let y=top+ch*i/4;svg+=`<line x1="${left}" x2="${W-right}" y1="${y}" y2="${y}" stroke="#edf2f8"/><text x="${left-9}" y="${y+3}" text-anchor="end">${esc(compact(ceiling*(1-i/4)))}</text><text x="${W-right+9}" y="${y+3}" fill="#92b9c5">${number(maxPeople*(1-i/4))}</text>`}
  const slot=cw/weekCount,bw=Math.max(1,Math.min(slot*.55,24)),segments=[],points=[];
  let segment=[];
  observations.forEach((r,i)=>{
   const x=left+slot*((r.stamp-first)/weekMs+.5),h=Number(r.hours||0)/ceiling*ch,y=top+ch-h;
-  svg+=`<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${h}" rx="2" fill="#aac8f1"><title>Week of ${esc(r.week)}: ${number(r.hours,1)} hours, ${number(r.people)} people</title></rect>`;
+  svg+=`<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${h}" rx="2" fill="#aac8f1"><title>Week of ${esc(r.week)}: ${number(r.hours,1)} hours, ${number(r.people)} worker IDs</title></rect>`;
   if(i>0&&r.stamp-observations[i-1].stamp!==weekMs){segments.push(segment);segment=[]}
   const point={x,y:top+ch-Number(r.people||0)/maxPeople*ch,week:r.week,people:r.people};
   segment.push(point);points.push(point);
@@ -49,10 +49,10 @@ export function workforceChart(rows){
  segments.push(segment);
  for(const pts of segments){if(pts.length>1)svg+=`<polyline points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="#42b6bd" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`}
  // An isolated observation remains visible without implying a connection across a gap.
- for(const p of points)svg+=`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="#42b6bd"><title>Week of ${esc(p.week)}: ${number(p.people)} distinct active people</title></circle>`;
+ for(const p of points)svg+=`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="#42b6bd"><title>Week of ${esc(p.week)}: ${number(p.people)} distinct active worker IDs</title></circle>`;
  const labelEvery=Math.max(1,Math.ceil(weekCount/7));
  for(let i=0;i<weekCount;i++){if(i%labelEvery===0||i===weekCount-1){const label=new Date(first+i*weekMs).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});svg+=`<text x="${left+slot*(i+.5)}" y="${H-9}" text-anchor="middle">${esc(label)}</text>`}}
- return svg+'</svg><div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:#aac8f1"></span>Recorded hours · left axis</span><span class="legend-item"><span class="legend-dot" style="background:#42b6bd"></span>Distinct active people · right axis</span></div>'+(missingWeeks?'<p class="fine-print">Calendar spacing is preserved. Blank weeks have no supplied observations; the people line stops at each gap.</p>':'');
+ return svg+'</svg><div class="chart-legend"><span class="legend-item"><span class="legend-dot" style="background:#aac8f1"></span>Recorded hours · left axis</span><span class="legend-item"><span class="legend-dot" style="background:#42b6bd"></span>Distinct active worker IDs · right axis</span></div>'+(missingWeeks?'<p class="fine-print">Calendar spacing is preserved. Blank weeks have no supplied observations; the people line stops at each gap.</p>':'');
 }
 export function bars(rows,{label='name',value='value',format=money,subtitle=null,maxRows=8,color='#85afe9'}={}){const r=(rows||[]).slice(0,maxRows),max=Math.max(...r.map(x=>Number(x[value]||0)),1);return `<div class="bar-list">${r.map((x,i)=>`<div><div class="bar-row-top"><span>${esc(x[label])}</span><strong>${format(x[value],true)}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Number(x[value]||0)/max*100)}%;background:${x.color||color}"></div></div>${subtitle?`<div class="bar-row-sub">${esc(subtitle(x))}</div>`:''}</div>`).join('')}</div>`}
 export function stateChart(rows,total){const c=['#75b9ad','#93b7e5','#bad3ed','#c9b7e6','#eacb96','#d6e1ec'];return `<div class="state-stack">${rows.map((r,i)=>`<span title="${esc(r.name||r.state)} ${money(r.value)}" style="width:${r.value/(total||1)*100}%;background:${c[i%c.length]}"></span>`).join('')}</div><div class="state-legend">${rows.map((r,i)=>`<div><span class="legend-item"><span class="legend-dot" style="background:${c[i%c.length]}"></span>${esc(r.name||r.state)}</span><strong>${money(r.value,true)}</strong></div>`).join('')}</div>`}

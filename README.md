@@ -90,6 +90,18 @@ node --test tests/*.mjs
 
 The tests cover persistent indexing, source integrity, hidden-sheet extraction, source location queries, deduplication, archive handling, snapshot separation and calendar-aware chart behavior. GitHub Actions also checks JavaScript and launcher syntax.
 
+The **Browser audit** workflow runs the application in Chromium against an isolated synthetic dataset. It checks the seven views at desktop, laptop and mobile widths; evidence navigation; uploads; search; exports; printing; and the readability of important qualifications. Screenshots and a results report are retained as the `synthetic-browser-audit` Actions artifact. Private data is never used by this workflow.
+
+To run the same browser audit in a development environment:
+
+```bash
+npm install --no-save --package-lock=false playwright@1.62.1
+npx playwright install --with-deps chromium
+node scripts/browser_audit.mjs
+```
+
+This command creates its own temporary demo database and local server. The regular application still requires only Python.
+
 The public fixture is reproducible with `python scripts/build_demo.py`. That generator uses invented constants and validates its own totals and evidence quotations; it does not read a private corpus.
 
 ## V0 boundaries

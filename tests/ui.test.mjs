@@ -31,3 +31,19 @@ test('document text and public links cannot inject markup or script URLs',()=>{
  assert.equal(safeUrl('data:text/html,test'),'#');
  assert.equal(safeUrl('https://example.com/source.pdf'),'https://example.com/source.pdf');
 });
+
+test('search-result locators preserve workbook sheet, text-line and DOCX context',()=>{
+ const sheet=sourceLocation('Hidden rates · rows 4–12','XLSX');
+ assert.equal(sheet.get('sheet'),'Hidden rates');
+ assert.equal(sheet.get('row'),'4');
+ const lines=sourceLocation('Lines 80–104','TXT');
+ assert.equal(lines.get('row'),'80');
+ assert.equal(lines.get('sheet'),null);
+ for(const locator of ['Paragraph 7','Table 2 · row 3']){
+  const word=sourceLocation(locator,'DOCX');
+  assert.equal(word.get('locator'),locator);
+  assert.equal(word.get('row'),null);
+  assert.equal(word.get('sheet'),null);
+ }
+ assert.equal(sourceLocation('CSV rows 20–40','CSV').get('sheet'),null);
+});

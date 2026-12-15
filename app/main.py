@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .documents import (DocumentError, DocumentStore, MAX_UPLOAD_BYTES, ROLES,
-                        SUPPORTED, evidence_answer, is_within, safe_display_name)
+                        SUPPORTED, evidence_answer, is_within, load_snapshot, safe_display_name)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,8 +29,10 @@ class EvidenceQuestion(BaseModel):
 
 
 def _read_json(path: Path) -> dict:
+    def reject_constant(_: str) -> None:
+        raise ValueError("Non-finite JSON numbers are not supported.")
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
+        value = json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant)
     except (OSError, ValueError) as exc:
         raise HTTPException(503, "The configured data file could not be loaded.") from exc
     if not isinstance(value, dict):
@@ -94,12 +96,23 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
 
     @app.middleware("http")
     async def local_mutations(request: Request, call_next):
+        # Loopback binding alone does not stop browser DNS-rebinding requests.
+        # testserver is the reserved in-process TestClient host, not a public host.
+        try:
+            hostname = urlsplit("http://" + request.headers.get("host", "")).hostname
+        except ValueError:
+            hostname = None
+        if hostname not in {"127.0.0.1", "localhost", "::1", "testserver"}:
+            return JSONResponse({"detail": "This local pilot accepts requests only for localhost."}, status_code=400)
         # No CORS exceptions: an unrelated website cannot submit files to localhost.
         # This is a request-origin check, not authentication or a deployment boundary.
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
             origin = request.headers.get("origin")
             if origin:
-                parts = urlsplit(origin)
+                try:
+                    parts = urlsplit(origin)
+                except ValueError:
+                    return JSONResponse({"detail": "Invalid request origin."}, status_code=403)
                 if parts.scheme not in {"http", "https"} or parts.netloc != request.headers.get("host", ""):
                     return JSONResponse({"detail": "Cross-origin requests are not permitted."}, status_code=403)
             if request.headers.get("sec-fetch-site") == "cross-site":
@@ -107,6 +120,8 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
             if request.url.path == "/api/uploads":
                 length = request.headers.get("content-length")
                 try:
+                    if length is not None and int(length) < 0:
+                        return JSONResponse({"detail": "Invalid content length."}, status_code=400)
                     if length is not None and int(length) > MAX_UPLOAD_BYTES + 2 * 1024 * 1024:
                         return JSONResponse({"detail": "Upload exceeds the 150 MB package limit."}, status_code=413)
                 except ValueError:
@@ -131,7 +146,10 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
         target = installed if reviewed else demo
         if not target.is_file():
             raise HTTPException(503, "No reviewed snapshot or demonstration fixture is installed.")
-        value = _read_json(target)
+        try:
+            value = load_snapshot(target, expected_mode="actual" if reviewed else "demo")
+        except DocumentError as exc:
+            raise HTTPException(503, str(exc)) from exc
         value["_meta"] = {**value.get("_meta", {}),
                           "mode": "historical_reviewed_snapshot" if reviewed else "synthetic_demo",
                           "dataset": "reviewed" if reviewed else "demo", "imports_are_separate": True,
@@ -144,8 +162,12 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
     @app.get("/api/public-context")
     def context():
         if not public_context.is_file():
-            return {"sources": [], "notice": "No public project context has been configured."}
-        return _read_json(public_context)
+            return {"sites": [], "facts": [], "sources": [], "assets": [],
+                    "notice": "No public project context has been configured."}
+        value = _read_json(public_context)
+        if any(not isinstance(value.get(key), list) for key in ("sites", "facts", "sources")):
+            raise HTTPException(503, "Public project context must contain sites, facts and sources lists.")
+        return value
 
     @app.get("/api/documents")
     def documents(q: str = Query("", max_length=1000), kind: str = Query("", max_length=30),
@@ -156,8 +178,9 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
     @app.get("/api/documents/{identifier}")
     def document(identifier: str, page: int | None = Query(None, ge=1),
                  sheet: str | None = Query(None, max_length=200), row: int | None = Query(None, ge=1),
-                 limit: int = Query(500, ge=1, le=1000), offset: int = Query(0, ge=0)):
-        result = store.document_chunks(identifier, page=page, sheet=sheet, row=row, limit=limit, offset=offset)
+                 limit: int = Query(500, ge=1, le=1000), offset: int = Query(0, ge=0),
+                 locator: str | None = Query(None, max_length=1000)):
+        result = store.document_chunks(identifier, page=page, sheet=sheet, row=row, limit=limit, offset=offset, locator=locator)
         if result is None:
             raise HTTPException(404, "Document not found.")
         return result

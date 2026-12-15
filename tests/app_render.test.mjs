@@ -269,3 +269,234 @@ test('evidence search sends the query and renders the returned source pointers',
   assert.match(html, /data-source="S\d+"/);
   assert.doesNotMatch(html, /\b(?:NaN|undefined|Infinity)\b/);
 });
+
+test('a portfolio finding keeps its amount meaning and scope qualification under a project filter', async () => {
+  const app = await loadApp();
+  const finding = {
+    ...copy(fixture.findings[0]),
+    id: 'CEO-AMOUNT-EXAMPLE', project: 'portfolio', priority: 'high',
+    applicable_project_ids: ['alder', 'cobalt'],
+    title: 'Synthetic multi-project version review',
+    amount: 123456,
+    amount_label: 'Earlier-copy invoice-face value; payment status unknown',
+  };
+  app.api.state.snapshot.findings = [finding];
+  app.api.state.project = 'alder';
+  for (const route of ['overview', 'findings']) {
+    app.location.hash = `#${route}`;
+    await app.api.render();
+    const html = app.nodes.get('main').innerHTML;
+    assert.match(html, /data-finding="CEO-AMOUNT-EXAMPLE"/);
+    assert.ok(html.includes(finding.amount_label));
+    if (route === 'overview') {
+      assert.match(html, /Reviewed portfolio case · amount is not recalculated for this project/);
+    } else {
+      assert.match(html, /Project filters select applicability; reviewed cases are not recalculated/);
+    }
+  }
+});
+
+test('finding evidence distinguishes source material from calculations and review interpretations', async () => {
+  const app = await loadApp();
+  const examples = [
+    ['source_excerpt', 'Source excerpt', 'Fictional original passage'],
+    ['source_cells', 'Source cells', 'Fictional spreadsheet cells'],
+    ['computed_summary', 'Calculated from source', 'Fictional calculated result'],
+    ['review_summary', 'Review interpretation', 'Fictional analyst interpretation'],
+    [undefined, 'Recorded evidence', 'Fictional legacy evidence'],
+  ];
+  const finding = {
+    ...copy(fixture.findings[0]), id: 'CEO-EVIDENCE-EXAMPLE',
+    evidence: examples.map(([kind, , quote]) => ({source_id: 'S006', locator: 'Example section', kind, quote})),
+  };
+  app.api.state.snapshot.findings = [finding];
+  app.api.openFinding(finding.id);
+  const html = app.nodes.get('detail-drawer').innerHTML;
+  const cards = [...html.matchAll(/<div class="evidence-card">([\s\S]*?)<\/div><p>([^<]*)<\/p>/g)];
+  assert.equal(cards.length, examples.length);
+  examples.forEach(([, label, quote], index) => {
+    assert.ok(cards[index][1].includes(label), `${quote} must be labeled ${label}`);
+    assert.equal(cards[index][2], quote);
+  });
+});
+
+test('invoice drawers expose and escape the source qualifications carried by the record', async () => {
+  const app = await loadApp();
+  const invoice = app.api.state.snapshot.invoices[0];
+  invoice.limits = [
+    'Synthetic top-sheet amount only; attachment tie-out is pending.',
+    'A copied <total> does not establish payment.',
+  ];
+  app.api.openInvoice(invoice.id);
+  const html = app.nodes.get('detail-drawer').innerHTML;
+  assert.match(html, /<h3>Source qualifications<\/h3>/);
+  assert.ok(html.includes(invoice.limits[0]));
+  assert.match(html, /A copied &lt;total&gt; does not establish payment\./);
+  assert.match(html, /Invoice-face amount · payment status not established/);
+  assert.doesNotMatch(html, /A copied <total>/);
+});
+
+test('site filters retain shared corporate context and show every supporting source with its scope and dates', async () => {
+  const app = await loadApp();
+  const firstSource = {
+    id: 'SYNTH-PUBLIC-A', title: 'Fictional award announcement', publisher: 'Example agency',
+    url: 'https://example.org/fictional-award', publication_date: '2026-03-09',
+  };
+  const secondSource = {
+    id: 'SYNTH-PUBLIC-B', title: 'Fictional subsequent filing', publisher: 'Example issuer',
+    url: 'https://example.org/fictional-filing', publication_date: '2026-07-31',
+  };
+  const baseFact = {
+    value: 'Illustrative context', summary: 'A fictional statement for a render test.',
+    implication: 'The scope boundary remains visible.', limitations: 'No actual company claim.',
+    status: 'published_conditional_incentive', as_of: '2026-06-30', published: '2026-07-31',
+    scope: {site: 'Shared company context', entity: 'Example consolidated issuer; not a facility total'},
+    source_locator: 'Announcement terms; subsequent filing, Note 7',
+    source: firstSource, source_ids: [firstSource.id, secondSource.id, firstSource.id],
+  };
+  app.api.state.public = {
+    sites: [
+      {id: 'fictional-east', name: 'Fictional East', location: 'Example location A', capacity: 100, capacity_label: 'Planned capacity'},
+      {id: 'fictional-west', name: 'Fictional West', location: 'Example location B', capacity: 200, capacity_label: 'Planned capacity'},
+    ],
+    sources: [firstSource, secondSource],
+    facts: [
+      {...baseFact, id: 'CORPORATE-EXAMPLE', title: 'Fictional corporate context', site_ids: []},
+      {...baseFact, id: 'EAST-EXAMPLE', title: 'Fictional East fact', site_ids: ['fictional-east']},
+      {...baseFact, id: 'WEST-EXAMPLE', title: 'Fictional West fact', site_ids: ['fictional-west']},
+    ],
+  };
+  app.location.hash = '#sites';
+  app.api.state.site = 'fictional-east';
+  await app.api.render();
+  const html = app.nodes.get('main').innerHTML;
+  assert.match(html, /<h3>Fictional corporate context<\/h3>/);
+  assert.match(html, /<h3>Fictional East fact<\/h3>/);
+  assert.doesNotMatch(html, /<h3>Fictional West fact<\/h3>/);
+  const cards = [...html.matchAll(/<article class="public-fact">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 2);
+  for (const [, card] of cards) {
+    assert.match(card, /Conditional incentive/);
+    assert.match(card, /Shared company context/);
+    assert.match(card, /Example consolidated issuer; not a facility total/);
+    assert.match(card, /Announcement terms; subsequent filing, Note 7/);
+    assert.match(card, /As of 2026-06-30 · Latest dated source 2026-07-31/);
+    assert.match(card, /2 supporting sources · scope and citations/);
+    assert.equal(card.split(`href="${firstSource.url}"`).length - 1, 1, 'A repeated source ID must not duplicate its link');
+    assert.equal(card.split(`href="${secondSource.url}"`).length - 1, 1, 'The second source must have its own link');
+    assert.match(card, /2026-03-09/);
+    assert.match(card, /2026-07-31/);
+  }
+});
+
+test('an empty workforce scope is a coverage gap and an unobserved holiday is not zero assurance', async () => {
+  const app = await loadApp();
+  const project = app.api.state.snapshot.breakdown.projects.find(p => p.id === 'alder');
+  Object.assign(project.metrics, {people: 0, hours: 0, billable_hours: 0});
+  Object.assign(app.api.state.snapshot.workforce.weekly_by_project, {alder: []});
+  Object.assign(app.api.state.snapshot.workforce.roles_by_project, {alder: []});
+  app.api.state.snapshot.workforce.holiday_by_project.alder = {
+    name: 'Fictional holiday', date: '2026-04-03', hours: 0, people: 0, amount: 0, records: [],
+  };
+  app.api.state.project = 'alder';
+  app.location.hash = '#workforce';
+  await app.api.render();
+  const html = app.nodes.get('main').innerHTML;
+  assert.match(html, /No records in scope/);
+  assert.match(html, /No holiday allocations were observed in this extract for the selected scope\./);
+  assert.match(html, /This does not establish whether work occurred\./);
+  assert.match(html, /A missing prerequisite is shown as a coverage gap\./);
+  assert.match(html, /It is not reported as zero exceptions or a passed control\./);
+  assert.doesNotMatch(html, />Available</);
+  const holidayCard = html.match(/HOLIDAY LENS([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(holidayCard);
+  assert.doesNotMatch(holidayCard, /mini-stat/);
+});
+
+test('upload scopes filter project and document kind as a pair instead of combining unrelated associations', async () => {
+  const app = await loadApp();
+  app.api.state.documents = [
+    {source_id: 'SYNTH-UPLOAD-A', filename: 'paired-scope-a.txt', kind: 'agreement', project: 'alder', format: 'TXT',
+      upload_scopes: [{project: 'cobalt', kind: 'reference'}, {project: 'pilot', kind: 'data'}]},
+    {source_id: 'SYNTH-UPLOAD-B', filename: 'paired-scope-b.txt', kind: 'invoice', project: 'cobalt', format: 'TXT',
+      upload_scopes: [{project: 'alder', kind: 'policy'}]},
+    {source_id: 'SYNTH-UPLOAD-SHARED', filename: 'shared-support.txt', kind: 'supporting', project: 'portfolio', format: 'TXT'},
+  ];
+  const ids = (project, kind) => {
+    app.api.state.project = project;
+    app.api.state.docKind = kind;
+    return Array.from(app.api.docsFiltered(), d => d.source_id).sort();
+  };
+  assert.deepEqual(ids('alder', 'reference'), ['SYNTH-UPLOAD-B', 'SYNTH-UPLOAD-SHARED']);
+  assert.deepEqual(ids('cobalt', 'reference'), ['SYNTH-UPLOAD-A', 'SYNTH-UPLOAD-SHARED']);
+  assert.deepEqual(ids('pilot', 'reference'), ['SYNTH-UPLOAD-A', 'SYNTH-UPLOAD-SHARED']);
+  assert.deepEqual(ids('alder', 'agreement'), ['SYNTH-UPLOAD-A']);
+  assert.deepEqual(ids('cobalt', 'agreement'), [], 'Cobalt must not inherit Alder’s agreement association');
+  assert.deepEqual(ids('alder', 'invoice'), [], 'Alder must not inherit Cobalt’s invoice association');
+});
+
+test('reviewed source corruption remains visible even when the text index reports success', async () => {
+  const app = await loadApp();
+  const sourceId = 'SYNTH-CORRUPT-EXAMPLE';
+  const note = 'Source-level corruption in this fictional workbook; extracted values are not authoritative.';
+  const indexed = {
+    id: 'synthetic-content-id', source_id: sourceId, filename: 'fictional-corrupt-workbook.xlsx',
+    kind: 'data', project: 'portfolio', format: 'XLSX', status: 'indexed', warnings: [], chunks: 1,
+  };
+  app.api.state.snapshot.documents.push({id: sourceId, name: indexed.filename, type: 'XLSX', extraction_note: note});
+  app.documents.push(indexed);
+  app.details.set(sourceId, {
+    document: indexed,
+    chunks: [{sheet: 'Example', locator: 'Example!row 2', row_start: 2, row_end: 2, text: 'Row 2: Illustrative values'}],
+    total_chunks: 1,
+  });
+  app.location.hash = '#library';
+  await app.api.render();
+  const tableHTML = app.nodes.get('document-table').innerHTML;
+  const row = [...tableHTML.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].find(match => match[1].includes(indexed.filename))?.[1];
+  assert.ok(row, 'The source should be listed in the reference library');
+  assert.match(row, /Review extraction/);
+  assert.doesNotMatch(row, />Searchable</);
+  await app.api.openDocument(sourceId, 'Example!row 2');
+  const html = app.nodes.get('detail-drawer').innerHTML;
+  assert.ok(html.includes(note));
+  assert.match(html, /Extracted source text/);
+  assert.ok(html.includes(`/api/documents/${sourceId}/download`));
+});
+
+test('extended recorded days show a 16-hour screening observation with a source and preserve cross-project totals', async () => {
+  const app = await loadApp();
+  // Only the in-memory fixture takes the reviewed-data branch. These worker records are invented.
+  app.api.state.snapshot.meta.mode = 'actual';
+  app.api.state.snapshot.workforce.outlier_screen_status = 'evaluated';
+  app.api.state.snapshot.workforce.daily_outliers = [{
+    person: 'Synthetic worker Q', date: '2026-06-10', projects: ['alder', 'cobalt'],
+    hours: 17.25, cost: 1234.5, source_id: 'S006', locator: 'Example allocations!row 2',
+  }];
+  app.api.state.project = 'alder';
+  app.location.hash = '#workforce';
+  await app.api.render();
+  const html = app.nodes.get('main').innerHTML;
+  const section = html.match(/EXTENDED RECORDED DAYS([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section);
+  assert.match(section, /1 observations?/);
+  assert.match(section, /A review population, not an attendance conclusion/);
+  assert.match(section, /above a 16-hour screening threshold, allowing 0\.01 hours for rounding/);
+  assert.match(section, /Totals span all project allocations before selecting relevant projects/);
+  assert.match(section, /This threshold is not a contract limit/);
+  assert.match(section, /badge events and approvals are needed to interpret each record/);
+  assert.match(section, /Synthetic worker Q/);
+  assert.match(section, /data-source="S006"/);
+  for (const project of ['alder', 'cobalt']) {
+    assert.ok(section.includes(fixture.breakdown.projects.find(p => p.id === project).name));
+  }
+  assert.doesNotMatch(section, /violation|confirmed overcharge/i);
+
+  app.api.state.project = 'pilot';
+  await app.api.render();
+  const emptySection = app.nodes.get('main').innerHTML.match(/EXTENDED RECORDED DAYS([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(emptySection);
+  assert.doesNotMatch(emptySection, /Synthetic worker Q/);
+  assert.match(emptySection, /No observations crossed this screening threshold in the selected population/);
+  assert.match(emptySection, /Other time or attendance exceptions have not been ruled out/);
+});

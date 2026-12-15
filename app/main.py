@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 import json
+import logging
 import os
 from pathlib import Path
 import shutil
@@ -20,8 +21,13 @@ from pydantic import BaseModel, Field
 
 from .documents import (DocumentError, DocumentStore, MAX_UPLOAD_BYTES, ROLES,
                         SUPPORTED, evidence_answer, is_within, load_snapshot, safe_display_name)
+from .connectors import connection_catalog
+from .relationships import document_relationships, invoice_investigation
+from .intelligence_routes import register_intelligence_routes
+from .operational_routes import register_operational_routes
 
 ROOT = Path(__file__).resolve().parents[1]
+logger = logging.getLogger(__name__)
 
 
 class EvidenceQuestion(BaseModel):
@@ -135,8 +141,11 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
 
     @app.get("/api/health")
     def health():
-        return {"status": "ok", "mode": "local_pilot", "ai_connected": False,
-                "sap_connected": False, "library": store.stats(),
+        model = intelligence.status()
+        return {"status": "ok", "mode": "local_pilot", "ai_connected": model.get("connection_state") == "last_call_succeeded",
+                "model_status": model.get("connection_state"),
+                "sap_connected": False, "library": store.stats(), "operations_enabled": True,
+                "external_writebacks": False,
                 "bootstrap_warning": getattr(store, "bootstrap_error", None)}
 
     @app.get("/api/snapshot")
@@ -155,8 +164,8 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
                           "dataset": "reviewed" if reviewed else "demo", "imports_are_separate": True,
                           "uploads_recalculate_snapshot": False,
                           "library": store.stats(),
-                          "notice": "This is a separately reviewed historical snapshot. Uploads add searchable evidence and do not update its findings or totals."
-                          if reviewed else "Synthetic demonstration data. Uploads add searchable evidence and do not update these demonstration metrics."}
+                          "notice": "This is a separately reviewed historical snapshot. Uploads add searchable evidence and provisional control results; they do not change these reviewed totals."
+                          if reviewed else "Synthetic demonstration data. Uploads add evidence and provisional control results without changing demonstration metrics."}
         return value
 
     @app.get("/api/public-context")
@@ -173,7 +182,11 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
     def documents(q: str = Query("", max_length=1000), kind: str = Query("", max_length=30),
                   project: str = Query("", max_length=200), limit: int = Query(200, ge=1, le=500),
                   offset: int = Query(0, ge=0)):
-        return store.list_documents(q, kind, project, limit, offset)
+        result = store.list_documents(q, kind, project, limit, offset)
+        contexts = operations.get_document_contexts(result["documents"])
+        for item in result["documents"]:
+            item["context"] = contexts.get(item["id"], {})
+        return result
 
     @app.get("/api/documents/{identifier}")
     def document(identifier: str, page: int | None = Query(None, ge=1),
@@ -183,6 +196,32 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
         result = store.document_chunks(identifier, page=page, sheet=sheet, row=row, limit=limit, offset=offset, locator=locator)
         if result is None:
             raise HTTPException(404, "Document not found.")
+        context = operations.get_document_context(identifier)
+        result["document"]["context"] = {key: value for key, value in context.items() if key != "history"}
+        result["document"]["context_history"] = context.get("history", [])
+        return result
+
+    @app.get("/api/documents/{identifier}/relationships")
+    def relationships(identifier: str):
+        doc = store.get_document(identifier)
+        if doc is None:
+            raise HTTPException(404, "Document not found.")
+        result = document_relationships(snapshot(), identifier)
+        # Canonical and alias IDs may both appear in the reviewed snapshot.
+        for alias in doc.get("aliases", []):
+            related = document_relationships(snapshot(), alias["source_id"])
+            for key in ("invoices", "findings"):
+                known = {str(item.get("id") or item.get("source_id")) for item in result[key]}
+                result[key].extend(item for item in related[key]
+                                   if str(item.get("id") or item.get("source_id")) not in known)
+        result["document_context"] = operations.get_document_context(identifier)
+        return result
+
+    @app.get("/api/investigations/invoice/{identifier}")
+    def investigation(identifier: str):
+        result = invoice_investigation(snapshot(), identifier)
+        if result is None:
+            raise HTTPException(404, "Invoice is not part of the reviewed snapshot. Inspect its provisional document analysis instead.")
         return result
 
     def original(identifier: str, inline: bool = False):
@@ -220,14 +259,29 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
 
     @app.post("/api/uploads", status_code=202)
     async def upload(background_tasks: BackgroundTasks, files: list[UploadFile] = File(...),
-                     role: str = Form("supporting"), project: str = Form("")):
+                     role: str = Form("supporting"), project: str = Form(""),
+                     contractor: str = Form(""), contract: str = Form(""), po: str = Form(""),
+                     invoice: str = Form(""), source_system: str = Form("local_upload"),
+                     version_label: str = Form(""), supersedes: str = Form(""),
+                     actor: str = Form("Local reviewer")):
         if role not in ROLES:
             raise HTTPException(422, "Role must be invoice, reference, or supporting.")
         if len(project) > 200:
             raise HTTPException(422, "Project name must not exceed 200 characters.")
+        if source_system not in {"local_upload", "sharepoint_export", "sap_export", "mytrack_export"}:
+            raise HTTPException(422, "Choose a supported source-system label. An export is not a live connection.")
+        context = {"contractor": contractor.strip(), "contract": contract.strip(), "po": po.strip(),
+                   "invoice": invoice.strip(), "source_system": source_system,
+                   "version_label": version_label.strip(), "supersedes": supersedes.strip()}
+        if any(len(value) > 200 for value in context.values()) or not actor.strip() or len(actor) > 120:
+            raise HTTPException(422, "Document associations must not exceed 200 characters; reviewer labels must not exceed 120.")
+        if supersedes and store.get_document(supersedes.strip()) is None:
+            raise HTTPException(422, "The superseded document must already exist in this library.")
         if not files or len(files) > 200:
             raise HTTPException(422, "Choose between 1 and 200 files, or a ZIP package.")
         identifier = store.create_job()
+        store.update_job(identifier, analysis={"status": "queued", "snapshot_updated": False},
+                         context=context, actor=actor.strip())
         stage = store.staging / identifier
         stage.mkdir(parents=True, exist_ok=True)
         saved, total = [], 0
@@ -252,16 +306,68 @@ def create_app(data_dir: str | Path | None = None, *, static_dir: str | Path | N
         finally:
             for file in files:
                 await file.close()
-        background_tasks.add_task(store.process_upload_job, identifier, saved, role, project.strip())
+        background_tasks.add_task(process_and_analyze, identifier, saved, role, project.strip(), context, actor.strip())
         return {"job_id": identifier, "status": "queued", "job_url": f"/api/jobs/{identifier}",
-                "snapshot_updated": False, "notice": "Files will be indexed for evidence search. The reviewed snapshot remains a separate dataset."}
+                "snapshot_updated": False, "notice": "Files will be indexed and evaluated by applicable deterministic controls. Reviewed financial totals remain unchanged."}
+
+    def process_and_analyze(identifier, saved, role, project, context, actor):
+        store.process_upload_job(identifier, saved, role, project)
+        current = store.get_job(identifier) or {}
+        if current.get("status") == "failed":
+            store.update_job(identifier, analysis={"status": "not_run", "snapshot_updated": False,
+                                                   "notice": "Indexing failed; control evaluation was not run."})
+            return
+        try:
+            store.update_job(identifier, analysis={"status": "running", "snapshot_updated": False})
+            for item in current.get("documents", []):
+                operations.set_document_context(item["id"], context, actor=actor)
+            # An ordinary repeat upload must not erase a previously recorded
+            # association, version link or export provenance with blank defaults.
+            # Explicit nonempty associations may extend an existing record;
+            # clearing a field uses the document-context endpoint deliberately.
+            duplicate_context = {key: value for key, value in context.items()
+                                 if value and not (key == "source_system" and value == "local_upload")}
+            if duplicate_context:
+                for item in current.get("duplicates", []):
+                    operations.set_document_context(item["id"], duplicate_context, actor=actor)
+            operations.process_job(identifier)
+        except Exception as exc:
+            logger.warning("Document control job failed: job=%s error_type=%s", identifier, type(exc).__name__)
+            store.update_job(identifier, analysis={"status": "failed", "snapshot_updated": False,
+                                                   "errors": ["Control processing failed; indexed documents remain available for inspection and retry."]})
+
+    @app.get("/api/jobs")
+    def jobs(limit: int = Query(20, ge=1, le=100)):
+        with store.connect() as conn:
+            rows = conn.execute("SELECT id FROM jobs ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
+        return {"jobs": [job(row["id"]) for row in rows]}
 
     @app.get("/api/jobs/{identifier}")
     def job(identifier: str):
         result = store.get_job(identifier)
         if result is None:
             raise HTTPException(404, "Import job not found.")
+        result["indexing_status"] = result["status"]
+        if result["status"] in {"completed", "completed_with_errors"} and result.get("analysis", {}).get("status") in {"queued", "running"}:
+            result["status"] = "analyzing"
         return result
+
+    intelligence = register_intelligence_routes(app, store, snapshot)
+    operations = register_operational_routes(app, store, snapshot, intelligence=intelligence)
+
+    @app.get("/api/connections")
+    def connections():
+        return connection_catalog(intelligence.status())
+
+    @app.get("/api/capabilities")
+    def capabilities():
+        return {"mode": "local_pilot", "reviewer_identity": "descriptive_unverified",
+                "operational": ["reviewed_analytics", "document_upload", "evidence_search", "cited_assistant_fallback",
+                                "deterministic_document_controls", "exception_lifecycle", "local_action_proposals", "audit_exports"],
+                "configuration_required": ["llm_grounded_synthesis", "llm_assisted_findings"],
+                "planned": ["sap_sync", "mytrack_sync", "sharepoint_sync", "authorized_external_writebacks", "enterprise_authentication"],
+                "financial_approval_enabled": False, "external_writebacks_enabled": False,
+                "snapshot_recalculation_on_upload": False, "llm": intelligence.status()}
 
     # StaticFiles never receives a data directory; all document access uses checked IDs.
     if static.is_dir():

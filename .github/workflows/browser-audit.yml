@@ -2,7 +2,7 @@ name: Browser audit
 
 on:
   push:
-    branches: [main, 'audit/**']
+    branches: [main, 'audit/**', 'feature/contract-workspace']
   pull_request:
   workflow_dispatch:
 

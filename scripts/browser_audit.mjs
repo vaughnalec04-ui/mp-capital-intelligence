@@ -7,7 +7,12 @@ import {spawn} from 'node:child_process';
 import {mkdtemp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
-import {chromium} from 'playwright';
+import {pathToFileURL} from 'node:url';
+let chromium;
+try { ({chromium}=await import('playwright')); } catch (error) {
+ if(!process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES)throw error;
+ ({chromium}=await import(pathToFileURL(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright','index.mjs')).href));
+}
 
 const base='http://127.0.0.1:8765';
 const output=path.resolve('test-results/browser-audit');
@@ -31,10 +36,13 @@ async function waitServer(){
 }
 async function show(page,view){
  await page.goto(base+'/#'+view);
- const heading={overview:'Capital intelligence',findings:'Analytical findings',costs:'Cost & commitments',workforce:'Workforce intelligence',sites:'Site intelligence',library:'Reference library',search:'Evidence explorer'}[view];
+ const heading={overview:'Capital intelligence',findings:'Analytical findings',costs:'Cost & commitments',workforce:'Workforce intelligence',sites:'Site intelligence',library:'Reference library',search:'Evidence explorer',exceptions:'Exception workspace',assistant:'Evidence assistant',ingest:'Document intake',connections:'Data & model connections',activity:'Actions & audit trail'}[view];
  await page.waitForFunction(expected=>document.querySelector('#main h1')?.textContent===expected,heading);
  await page.waitForFunction(()=>!document.querySelector('#dataset-badge')?.textContent.includes('Loading'));
  if(view==='library')await page.locator('#document-table .data-table').waitFor();
+ if(view==='exceptions')await page.locator('#ops-exception-count').filter({hasText:'exception'}).waitFor();
+ if(view==='assistant')await page.locator('#ops-assistant-status .chip').waitFor();
+ if(view==='connections')await page.locator('.ops-connections-table').waitFor();
 }
 async function capture(page,name,preview=false){
  await page.screenshot({path:path.join(output,name+'.png'),fullPage:true,animations:'disabled'});
@@ -43,7 +51,7 @@ async function capture(page,name,preview=false){
 async function geometry(page){
  return page.evaluate(()=>{
   const viewport=document.documentElement.clientWidth;
-  const elements=[...document.querySelectorAll('main h1,main h2,.kpi-card,.insight-card,.public-fact,.page-heading,.card')];
+  const elements=[...document.querySelectorAll('main h1,main h2,.kpi-card,.insight-card,.public-fact,.page-heading,.card,.ops-panel,.ops-page-heading,.executive-assessment')];
   return {viewport,documentWidth:document.documentElement.scrollWidth,
    outside:elements.filter(e=>{const r=e.getBoundingClientRect();return r.width&&((r.left<-2)||(r.right>viewport+2))}).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.trim().slice(0,80)}))};
  });
@@ -53,7 +61,7 @@ async function textReadability(page){
   function rgba(s){const nums=s.match(/[\d.]+/g)?.map(Number)||[];return {r:nums[0]||0,g:nums[1]||0,b:nums[2]||0,a:nums[3]??1}}
   function blend(a,b){return {r:a.r*a.a+b.r*(1-a.a),g:a.g*a.a+b.g*(1-a.a),b:a.b*a.a+b.b*(1-a.a),a:1}}
   function luminance(c){const channels=[c.r,c.g,c.b].map(v=>{const n=v/255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4});return channels[0]*.2126+channels[1]*.7152+channels[2]*.0722}
-  const selectors='.chart-note,.fine-print,.kpi-sub,.public-limit,.fact-summary,.chip,.data-table th';
+  const selectors='.chart-note,.fine-print,.kpi-sub,.public-limit,.fact-summary,.chip,.data-table th,.ops-note,.ops-table-context,.ops-cell-note';
   return [...document.querySelectorAll(selectors)].filter(e=>e.getBoundingClientRect().height>0).map(e=>{
    const ancestors=[];for(let p=e;p;p=p.parentElement)ancestors.push(p);
    let bg={r:255,g:255,b:255,a:1};for(const p of ancestors.reverse())bg=blend(rgba(getComputedStyle(p).backgroundColor),bg);
@@ -64,25 +72,25 @@ async function textReadability(page){
 }
 
 try{
- server=spawn(process.env.MP_PYTHON||'python',['-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8765'],{env:{...process.env,MP_DATA_DIR:data},stdio:['ignore','pipe','pipe']});
+ server=spawn(process.env.MP_PYTHON||'python',['-m','uvicorn','app.main:app','--host','127.0.0.1','--port','8765'],{env:{...process.env,MP_DATA_DIR:data,MP_LLM_PROVIDER:'disabled'},stdio:['ignore','pipe','pipe']});
  server.stdout.on('data',b=>serverLog+=b);server.stderr.on('data',b=>serverLog+=b);
  await waitServer();
  const snapshot=await (await fetch(base+'/api/snapshot')).json();
  assert.equal(snapshot.meta.mode,'demo','Only the public synthetic fixture may be captured');
  assert.equal(snapshot.meta.id,'public-synthetic-demo');
- browser=await chromium.launch({headless:true});
+ browser=await chromium.launch({headless:true,...(process.env.MP_BROWSER_EXECUTABLE?{executablePath:process.env.MP_BROWSER_EXECUTABLE,args:['--no-sandbox']}: {})});
  const context=await browser.newContext({viewport:{width:1512,height:982},deviceScaleFactor:1});
  const page=await context.newPage();
  page.on('pageerror',e=>consoleErrors.push(String(e)));
  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)networkErrors.push({url:r.url(),status:r.status()})});
- const views=['overview','findings','costs','workforce','sites','library','search'];
+ const views=['overview','exceptions','assistant','ingest','activity','connections','findings','costs','workforce','sites','library','search'];
  const readability=[];
  for(const view of views)await check('Desktop route '+view,async()=>{
   await show(page,view);
   assert.doesNotMatch(await page.locator('#main').innerText(),/\b(?:NaN|undefined|Infinity)\b/);
   const g=await geometry(page);assert.ok(g.documentWidth<=g.viewport+2,JSON.stringify(g));assert.deepEqual(g.outside,[]);
   readability.push({view,elements:await textReadability(page)});
-  await capture(page,'desktop-'+view,['overview','workforce','sites'].includes(view));
+  await capture(page,'desktop-'+view,['overview','exceptions','assistant','ingest','connections'].includes(view));
   return {heading:await page.locator('#main h1').innerText()};
  });
  await check('Project selection changes financial scope',async()=>{
@@ -134,6 +142,106 @@ try{
   await show(page,'search');await page.getByLabel('Search the evidence collection').fill('copperplatypus');
   await page.locator('#evidence-search-form button').click();await page.locator('.evidence-result').first().waitFor();
   assert.match(await page.locator('.evidence-result').first().innerText(),/copperplatypus/);
+ });
+
+ await check('Period comparison reconciles the recorded category change',async()=>{
+  await show(page,'costs');
+  await page.locator('#comparison-from').selectOption('2026-01');
+  await page.locator('#comparison-to').selectOption('2026-02');
+  assert.match(await page.locator('.comparison-summary').innerText(),/14,000/);
+  assert.match(await page.locator('.analytical-comparison').innerText(),/not causal productivity or payment/);
+ });
+ await check('Invoice investigation connects records and preserves their meanings',async()=>{
+  await show(page,'costs');await page.locator('#invoice-table [data-invoice]').first().click();
+  await page.locator('[data-investigation]').click();
+  await page.locator('#investigation-content .data-table').waitFor();
+  assert.match(await page.locator('#investigation-content').innerText(),/Related invoice records/);
+  assert.match(await page.locator('#investigation-content').innerText(),/duplicate payment/);
+  await capture(page,'invoice-investigation',true);await page.keyboard.press('Escape');
+ });
+ await check('Cited assistant works with models disabled and opens exact evidence',async()=>{
+  await show(page,'assistant');await page.locator('#ops-chat-question').fill('Which rate differences are supported by the records?');
+  await page.locator('[data-ops-form="chat"] button[type="submit"]').click();
+  await page.locator('.ops-answer-claim').first().waitFor();
+  assert.ok(await page.locator('.ops-citation-list [data-ops-source]').count());
+  assert.match(await page.locator('#ops-assistant-status').innerText(),/model disabled/);
+  await capture(page,'assistant-answer',true);
+  await page.locator('.ops-citation-list [data-ops-source]').first().click();
+  await page.locator('#detail-drawer .document-page').first().waitFor();
+  assert.ok((await page.locator('#detail-drawer pre').first().innerText()).length>10);await page.keyboard.press('Escape');
+ });
+ await check('Exception assignment, resolution, export and archive persist with an audit trail',async()=>{
+  await show(page,'exceptions');
+  const queue=await (await fetch(base+'/api/exceptions')).json();
+  const openCase=queue.exceptions.find(item=>item.status==='open');assert.ok(openCase);
+  const item=page.locator('#ops-exception-rows [data-ops-exception="'+openCase.id+'"]');
+  const id=await item.getAttribute('data-ops-exception');await item.click();
+  await page.locator('#ops-detail [data-ops-source]').first().click();
+  await page.locator('#detail-drawer .document-page').first().waitFor();
+  await page.locator('[data-source-back]').click();
+  await page.locator('[data-ops-form="exception-event"]').waitFor();
+  const form=()=>page.locator('[data-ops-form="exception-event"]');
+  await form().locator('[name="action"]').selectOption('assign');
+  await form().locator('[name="actor"]').fill('Synthetic reviewer');
+  await form().locator('[name="owner"]').fill('Example project controls');
+  await form().locator('[name="reason"]').fill('Assign this fictional record for evidence review.');
+  await form().locator('[type="submit"]').click();
+  await page.waitForFunction(()=>document.querySelector('.ops-audit-history')?.textContent.includes('Assign this fictional'));
+  await form().locator('[name="action"]').selectOption('resolve');
+  await form().locator('[name="reason"]').fill('The fictional supporting evidence explains the recorded discrepancy.');
+  await form().locator('[type="submit"]').click();
+  await page.waitForFunction(()=>document.querySelector('.ops-detail-badges')?.textContent.includes('Resolved'));
+  const downloaded=page.waitForEvent('download');await page.locator('[data-ops-export-exception]').click();
+  const download=await downloaded;const record=JSON.parse(await readFile(await download.path(),'utf8'));
+  assert.equal(record.finding.status,'resolved');assert.ok(record.finding.events.length>=3);
+  await form().locator('[name="action"]').selectOption('archive');
+  await form().locator('[name="reason"]').fill('Retain this completed fictional review in history.');
+  await form().locator('[type="submit"]').click();
+  await page.waitForFunction(()=>document.querySelector('.ops-detail-badges')?.textContent.includes('Archived'));
+  await page.reload();
+  const persisted=await (await fetch(base+'/api/exceptions/'+encodeURIComponent(id))).json();
+  assert.equal(persisted.status,'archived');assert.equal(persisted.owner,'Example project controls');
+  assert.ok(persisted.events.some(e=>e.action==='resolve'));
+ });
+ await check('Approval requests remain pending local records and survive reload',async()=>{
+  await show(page,'activity');await page.locator('[data-ops-propose]').click();
+  const form=page.locator('[data-ops-form="action"]');
+  await form.locator('[name="type"]').selectOption('request_approval');
+  await form.locator('[name="actor"]').fill('Synthetic reviewer');
+  await form.locator('[name="invoice_id"]').selectOption(snapshot.invoices.find(i=>i.selected!==false).id);
+  await form.locator('[name="reason"]').fill('Request a local authorization review of this fictional invoice.');
+  await form.locator('[type="submit"]').click();
+  await page.waitForFunction(()=>document.querySelector('#ops-detail')?.textContent.includes('Pending authorization'));
+  assert.match(await page.locator('#ops-detail').innerText(),/No financial posting or approval has occurred/);
+  await page.reload();await page.locator('#ops-actions-list [data-ops-action]').first().waitFor();
+  const actions=await (await fetch(base+'/api/actions')).json();
+  const created=actions.actions.find(a=>a.reason.includes('local authorization review'));
+  assert.equal(created.status,'pending_authorization');assert.equal(created.external_status,'not_sent');
+ });
+ await check('Document intake generates a real arithmetic exception with source references',async()=>{
+  await show(page,'ingest');
+  const contents='Supplier: Example EPC\nInvoice number: BROWSER-CONTROL-001\nPurchase order: DEMO-PO-ALD-001\nCurrency: USD\nInvoice total: 110.00\nSubtotal: 100.00\nTax: 0.00\nFreight: 0.00\nCredits: 0.00\nThis is fictional control-test data.\n';
+  await page.locator('#ops-file-input').setInputFiles({name:'Invoice_control_demo.txt',mimeType:'text/plain',buffer:Buffer.from(contents)});
+  await page.locator('#ops-upload-form [name="role"]').selectOption('invoice');
+  await page.locator('#ops-upload-form [name="project"]').selectOption('alder');
+  await page.locator('#ops-upload-form [name="actor"]').fill('Synthetic reviewer');
+  await page.locator('#ops-upload-form [name="contractor"]').fill('Example EPC');
+  await page.locator('#ops-upload-submit').click();
+  const job=page.locator('.ops-job').filter({hasText:'Invoice_control_demo.txt'}).first();
+  await job.locator('[data-ops-analysis]').first().waitFor({state:'attached',timeout:30000});
+  await page.waitForFunction(()=>[...document.querySelectorAll('.ops-job')].some(e=>e.textContent.includes('Invoice_control_demo.txt')&&e.textContent.includes('Analysis: Completed')));
+  await job.locator('summary').first().click();await job.locator('[data-ops-analysis]').first().click();
+  await page.locator('.ops-controls').waitFor();
+  assert.match(await page.locator('#ops-detail').innerText(),/Flagged/);assert.match(await page.locator('#ops-detail').innerText(),/Not evaluated/);
+  const after=await (await fetch(base+'/api/snapshot')).json();assert.deepEqual(after.metrics,snapshot.metrics);
+  const cases=await (await fetch(base+'/api/exceptions?method=deterministic')).json();
+  const arithmetic=cases.exceptions.find(e=>e.description.includes('BROWSER-CONTROL-001')&&e.category==='Invoice total and line arithmetic');
+  assert.ok(arithmetic,JSON.stringify(cases));assert.equal(arithmetic.amount_cents,1000);assert.ok(arithmetic.evidence.length);
+  await capture(page,'uploaded-document-analysis',true);await page.keyboard.press('Escape');
+ });
+ await check('Presentation mode changes layout without changing data',async()=>{
+  await show(page,'overview');await page.locator('#presentation-toggle').click();assert.equal(await page.locator('.sidebar').isVisible(),false);
+  await page.locator('#presentation-toggle').click();assert.equal(await page.locator('.sidebar').isVisible(),true);
  });
  for(const viewport of [{width:1280,height:800},{width:390,height:844}]){
   await page.setViewportSize(viewport);

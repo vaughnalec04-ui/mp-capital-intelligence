@@ -120,6 +120,8 @@ async function loadApp() {
       const offset = Number(url.searchParams.get('offset') || 0);
       const limit = Number(url.searchParams.get('limit') || 200);
       payload = {documents: documents.slice(offset, offset + limit), total: documents.length};
+    } else if (url.pathname.endsWith('/relationships')) {
+      payload = {invoices: [], findings: []};
     } else if (url.pathname.startsWith('/api/documents/')) {
       const id = decodeURIComponent(url.pathname.split('/').at(-1));
       payload = details.get(id);
@@ -140,7 +142,7 @@ async function loadApp() {
     document, window, location, fetch, URL, URLSearchParams, console,
     setTimeout: callback => { callback(); return 0; }, clearTimeout() {},
   });
-  for (const file of ['ui.js', 'charts.js', 'app.js']) {
+  for (const file of ['ui.js', 'charts.js', 'insights.js', 'workspace.js', 'investigations.js', 'app.js']) {
     let code = read(`app/static/${file}`)
       .replace(/^import .*?;\s*$/gm, '')
       .replace(/^export\s+/gm, '');
@@ -219,7 +221,8 @@ test('finding evidence and source text are escaped, and spreadsheet citations re
     total_chunks: 1,
   });
   await app.api.openDocument('S900', 'Example sheet!DP137');
-  const request = app.requests.at(-1);
+  const request = app.requests.findLast(r => r.pathname === '/api/documents/S900');
+  assert.ok(request, 'The exact source endpoint must be requested');
   assert.equal(request.pathname, '/api/documents/S900');
   assert.equal(request.searchParams.get('row'), '137');
   assert.equal(request.searchParams.get('sheet'), 'Example sheet');
@@ -239,8 +242,10 @@ test('PDF evidence requests the cited page and keeps the original-preview page a
     chunks: [{page: 2, locator: 'Page 2', text: 'A fictional source passage.'}], total_chunks: 1,
   });
   await app.api.openDocument('S901', 'pp. 2–3');
-  assert.equal(app.requests.at(-1).searchParams.get('page'), '2');
-  assert.equal(app.requests.at(-1).searchParams.has('row'), false);
+  const request = app.requests.findLast(r => r.pathname === '/api/documents/S901');
+  assert.ok(request);
+  assert.equal(request.searchParams.get('page'), '2');
+  assert.equal(request.searchParams.has('row'), false);
   assert.match(app.nodes.get('detail-drawer').innerHTML, /\/api\/documents\/S901\/preview#page=2/);
 });
 

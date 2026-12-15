@@ -1,16 +1,17 @@
 # Data and import guide
 
-## Three separate data sets
+## Separate data responsibilities
 
 | Data set | Location | Update behavior |
 | --- | --- | --- |
 | Public demonstration | `app/data/demo.json` and `samples/` | Generated from fictional constants; loaded when no reviewed snapshot is installed. |
 | Reviewed analytics | Runtime `snapshot.json` | Installed explicitly from a separately reviewed data pack. |
 | Evidence library | Runtime SQLite database and registered originals | Extended when users upload or import documents. |
+| Operational workspace | Runtime `operations.sqlite3` | Dataset-scoped provisional detections, review decisions, proposals and audit history. |
 
 Public site context is stored independently in `app/data/public_context.json`. Its company, site and reporting-period scopes do not automatically map to internal purchase orders or project labels.
 
-An upload does not establish an invoice's validity, contractual authority, payment status, physical attendance or productivity. It makes the supplied evidence searchable. New reviewed analytics require extraction, relationship mapping and validation outside the V0 upload flow, followed by deliberate installation of the resulting snapshot.
+An upload does not establish an invoice's validity, contractual authority, payment status, physical attendance or productivity. It makes the evidence searchable and evaluates supported deterministic controls, with provisional exceptions and explicit coverage limits. New reviewed analytics still require extraction, relationship mapping and validation followed by deliberate snapshot installation. Document associations supplied in the intake form are catalog context, not proof of contract applicability.
 
 ## Local storage
 
@@ -20,6 +21,7 @@ By default the runtime directory is the repository's root `data/` folder:
 | --- | --- |
 | `data/snapshot.json` | Optional reviewed analytical snapshot. |
 | `data/documents.sqlite3` | Metadata, aliases, source roots, extracted chunks, full-text index and upload-job state. |
+| `data/operations.sqlite3` | Exceptions, document contexts/version links, analysis results, proposed actions and immutable application events, scoped by dataset. |
 | `data/originals/` | Originals retained from browser/API uploads. |
 | `data/staging/` | Temporary upload-processing files. |
 
@@ -72,7 +74,7 @@ A snapshot without its originals can display analytical results, but source dril
 | --- | --- | --- |
 | PDF | Native text with page numbers; supplied OCR can be included during corpus import. | New image-only pages are flagged for OCR rather than treated as complete searchable text. |
 | XLSX | All sheets, including hidden sheets; row pointers and cell content. | Spreadsheet formulas are not executed. Formula results can depend on the source file's saved values. |
-| CSV | Rows with locators and detected delimiter. | The parser does not infer business relationships from column names. |
+| CSV | Rows with locators and detected delimiter. | Controls recognize documented field names; unsupported business layouts remain unevaluated. |
 | DOCX | Paragraphs and tables. | Extracted text does not reproduce the original layout. |
 | TXT / Markdown | Text sections. | Formatting is treated as source text. |
 | ZIP | Supported files, including supported nested packages. | Unsafe paths, symlinks, encrypted members and excessive expansion are rejected. |

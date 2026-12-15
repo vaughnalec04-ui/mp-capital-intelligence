@@ -1,0 +1,13 @@
+FICTIONAL DEMONSTRATION ONLY — no real supplier or payment.
+Supplier: Example EPC
+Invoice number: DEMO-UPLOAD-001
+Purchase order: DEMO-PO-ALD-001
+Currency: USD
+Invoice total: 110.00
+Subtotal: 100.00
+Tax: 0.00
+Freight: 0.00
+Credits: 0.00
+
+The deliberate 10.00 arithmetic difference demonstrates a provisional control finding.
+No contractual rate schedule, attendance record or authoritative PO balance is supplied.

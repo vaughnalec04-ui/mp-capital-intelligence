@@ -2,7 +2,7 @@ name: Validate application
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/contract-workspace']
   pull_request:
   workflow_dispatch:
 
